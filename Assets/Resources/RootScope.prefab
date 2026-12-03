@@ -58,3 +58,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Installers.ProjectInstaller
   _menuSceneName: MainMenu
+  _mixerGroup: {fileID: 8736235034804880799, guid: 1b6a3b93e99473846b8d59ec4d58ceb5, type: 2}
