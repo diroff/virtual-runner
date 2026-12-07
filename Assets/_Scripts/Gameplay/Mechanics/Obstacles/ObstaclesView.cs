@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Gameplay.Components.Audio;
 using UnityEngine;
 
 namespace Gameplay.Mechanics.Obstacles
@@ -8,7 +9,9 @@ namespace Gameplay.Mechanics.Obstacles
         [SerializeField] private ObstacleBase _obstacle;
         [SerializeField] private Transform _visualRoot;
         [SerializeField] private ParticleSystem _destroyParticles;
+        [SerializeField] private AudioPlayer _destroyAudioPlayer;
 
+        [Header("Animation settings")]
         [SerializeField, Min(0.01f)] private float _impactDuration = 0.13f;
         [SerializeField, Min(1f)] private float _impactScale = 1.12f;
         [SerializeField, Min(0f)] private float _impactWobble = 12f;
@@ -74,6 +77,7 @@ namespace Gameplay.Mechanics.Obstacles
                 return;
 
             _destroyParticles?.Play();
+            _destroyAudioPlayer?.PlayOneShot();
 
             _sequence = DOTween.Sequence()
                 .Append(_visualRoot.DOScale(_initialScale * _impactScale, _impactDuration).SetEase(_impactEase))

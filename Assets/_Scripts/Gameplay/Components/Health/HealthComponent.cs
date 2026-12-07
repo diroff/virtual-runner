@@ -2,7 +2,7 @@ using Abstractions.Interfaces;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace Abstractions.Components
+namespace Gameplay.Components.Health
 {
     public class HealthComponent : MonoBehaviour, IDamageable
     {

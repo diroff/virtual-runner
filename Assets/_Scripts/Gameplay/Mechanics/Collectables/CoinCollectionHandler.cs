@@ -1,4 +1,5 @@
 using Gameplay.Components.Animations;
+using Gameplay.Components.Audio;
 using Gameplay.Components.Interaction;
 using Gameplay.Models;
 using System;
@@ -15,6 +16,7 @@ namespace Gameplay.Mechanics.Collectables
 
         [Header("View")]
         [SerializeField] private PooledEffectPlayer _collectEffectsPlayer;
+        [SerializeField] private AudioPlayer _collectAudioPlayer;
 
         private readonly HashSet<CoinCollector> _registeredCollectors = new();
         private Wallet _sessionWallet;
@@ -150,6 +152,7 @@ namespace Gameplay.Mechanics.Collectables
                 return;
 
             _collectEffectsPlayer.Play(coin.transform.position);
+            _collectAudioPlayer?.PlayOneShot();
             _sessionWallet.Add(reward);
             OnCoinsCollected?.Invoke(reward);
         }

@@ -1,11 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.Threading;
 using Cysharp.Threading.Tasks;
 using Data.PowerUps;
+using Gameplay.Components.Audio;
 using Gameplay.Mechanics.PowerUps.Lifetimes;
 using Gameplay.Mechanics.PowerUps.Magnet;
 using Gameplay.Mechanics.PowerUps.Magnet.Visuals;
+using System;
+using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,6 +18,8 @@ namespace Gameplay.Mechanics.PowerUps.Effects
         [SerializeField] private Transform _beamOrigin;
         [SerializeField] private MagnetTargetingBase _targeting;
         [SerializeField] private MagnetAreaVisualBase _areaVisual;
+        [SerializeField] private AudioLoopPlayer _magnetAudioLoopPlayer;
+
         [SerializeField, Min(0.1f)] private float _pullSpeed = 10f;
         [SerializeField, Min(0.01f)] private float _collectRadius = 0.35f;
 
@@ -99,6 +102,8 @@ namespace Gameplay.Mechanics.PowerUps.Effects
             _beamActive = true;
             _lifetime.Resume();
             _cts = new CancellationTokenSource();
+            Debug.Log("Start loop");
+            _magnetAudioLoopPlayer.StartLoop();
             UpdateBeam(_cts.Token).Forget();
         }
 
@@ -107,6 +112,7 @@ namespace Gameplay.Mechanics.PowerUps.Effects
             if (!_beamActive)
                 return;
 
+            _magnetAudioLoopPlayer.StopLoop();
             _beamActive = false;
             _cts?.Cancel();
             _cts?.Dispose();

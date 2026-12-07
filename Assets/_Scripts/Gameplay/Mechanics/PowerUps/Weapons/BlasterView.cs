@@ -1,3 +1,4 @@
+using Gameplay.Components.Audio;
 using UnityEngine;
 
 namespace Gameplay.Mechanics.PowerUps.Weapons
@@ -6,6 +7,7 @@ namespace Gameplay.Mechanics.PowerUps.Weapons
     {
         [SerializeField] private BlasterBase _blaster;
         [SerializeField] private ParticleSystem _shotEffect;
+        [SerializeField] private AudioPlayer _shotAudioPlayer;
 
         private void OnEnable()
         {
@@ -20,6 +22,7 @@ namespace Gameplay.Mechanics.PowerUps.Weapons
         private void OnShot()
         {
             _shotEffect?.Play();
+            _shotAudioPlayer?.Play();
         }
     }
 }

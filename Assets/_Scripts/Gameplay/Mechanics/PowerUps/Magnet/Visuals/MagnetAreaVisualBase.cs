@@ -1,3 +1,4 @@
+using Gameplay.Components.Audio;
 using UnityEngine;
 
 namespace Gameplay.Mechanics.PowerUps.Magnet.Visuals
@@ -14,6 +15,7 @@ namespace Gameplay.Mechanics.PowerUps.Magnet.Visuals
 
             IsRunning = true;
             UpdateVisual(origin);
+
             return true;
         }
 

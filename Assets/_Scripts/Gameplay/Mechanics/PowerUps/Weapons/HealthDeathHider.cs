@@ -1,5 +1,5 @@
-using Abstractions.Components;
 using Abstractions.Components.Interaction;
+using Gameplay.Components.Health;
 using UnityEngine;
 
 namespace Gameplay.Mechanics.PowerUps.Weapons

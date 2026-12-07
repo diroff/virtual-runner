@@ -1,8 +1,8 @@
-using System;
-using System.Collections.Generic;
-using Abstractions.Components;
 using Abstractions.Components.Interaction;
 using Abstractions.Interfaces;
+using Gameplay.Components.Health;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Gameplay.Mechanics.Obstacles

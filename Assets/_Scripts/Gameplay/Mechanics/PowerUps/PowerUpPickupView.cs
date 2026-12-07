@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Gameplay.Components.Audio;
 using UnityEngine;
 
 namespace Gameplay.Mechanics.PowerUps
@@ -7,6 +8,7 @@ namespace Gameplay.Mechanics.PowerUps
     {
         [SerializeField] private PowerUpPickup _powerUp;
         [SerializeField] private ParticleSystem _particleSystem;
+        [SerializeField] private AudioPlayer _collectAudioPlayer;
         [SerializeField] private Transform _visualRoot;
 
         [Header("Collect Animation")]
@@ -51,6 +53,7 @@ namespace Gameplay.Mechanics.PowerUps
         {
             _isCollecting = true;
             _particleSystem?.Play();
+            _collectAudioPlayer?.PlayOneShot();
 
             _sequence = DOTween.Sequence()
                 .Append(_visualRoot.DOScale(_initialScale * _punchScale, 0.12f).SetEase(Ease.OutQuad))

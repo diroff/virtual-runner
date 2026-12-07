@@ -1,6 +1,5 @@
-using Abstractions.Components;
+using Gameplay.Components.Health;
 using Gameplay.Mechanics.Creatures;
-using Reflex.Attributes;
 using UnityEngine;
 
 namespace Gameplay.Mechanics.Lifecycle
@@ -21,7 +20,7 @@ namespace Gameplay.Mechanics.Lifecycle
         {
             base.OnDestroy();
 
-            if(_playerHealth != null )
+            if (_playerHealth != null)
                 _playerHealth.OnDied -= OnPlayerDied;
         }
 
