@@ -10000,7 +10000,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 80724338328183438, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 3.43
+      value: 3.4299927
       objectReference: {fileID: 0}
     - target: {fileID: 270519200205191924, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10112,7 +10112,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5744692675849553520, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
       propertyPath: m_fontSize
-      value: 1.75
+      value: 36
       objectReference: {fileID: 0}
     - target: {fileID: 5894599294450321083, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
       propertyPath: m_Enabled
@@ -10168,6 +10168,8 @@ PrefabInstance:
     - {fileID: 2928702242218069202, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
     - {fileID: 653421643333995689, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
     - {fileID: 4571715147153579078, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
+    - {fileID: 8662114684747182049, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
+    - {fileID: 9085023675951504171, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 270519200205191927, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
