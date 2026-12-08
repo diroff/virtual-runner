@@ -2,7 +2,9 @@ using Abstractions.Mechanics.Lifecycle;
 using Abstractions.UI;
 using Cysharp.Threading.Tasks;
 using Gameplay.Mechanics.Creatures;
+using Gameplay.Mechanics.Scoring;
 using Reflex.Attributes;
+using TMPro;
 using UnityEngine;
 
 namespace Gameplay.Mechanics.UI
@@ -11,9 +13,11 @@ namespace Gameplay.Mechanics.UI
     {
         [SerializeField] private Canvas _canvas;
         [SerializeField] private Vector3 _canvasOffset;
+        [SerializeField] private TMP_Text _scoreText;
 
         [Inject] private Player _player;
         [Inject] private LevelFinisher _levelFinisher;
+        [Inject] private DistanceScoreTracker _scoreTracker;
 
         public override UIPanelNavigationType NavigationType => UIPanelNavigationType.Popup;
 
@@ -70,6 +74,8 @@ namespace Gameplay.Mechanics.UI
 
         private void OnLevelFinished()
         {
+            _scoreText.text = (_scoreTracker.Score?.Value ?? 0).ToString();
+
             if (IsOpen && !IsTransitioning)
                 SetCanvasToPlayerPosition();
 
