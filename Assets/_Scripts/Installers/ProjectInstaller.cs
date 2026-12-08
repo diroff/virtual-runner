@@ -12,6 +12,7 @@ namespace Installers
     {
         [SerializeField] private string _menuSceneName;
         [SerializeField] private AudioMixerGroup _mixerGroup;
+        [SerializeField] private AudioEffectsService _audioEffectsServicePrefab;
 
         public void InstallBindings(ContainerBuilder builder)
         {
@@ -23,12 +24,15 @@ namespace Installers
                 new[] { typeof(ILoadingScreenService), typeof(IService) }, 
                 Lifetime.Singleton, Resolution.Lazy);
 
-            builder.RegisterFactory(container => new SceneManagerService(_menuSceneName,container.Resolve<ILoadingScreenService>()),
-                new[] { typeof(SceneManagerService), typeof(IService) },
+            builder.RegisterFactory(container => new AudioMusicService(_mixerGroup),
+                new[] { typeof(AudioMusicService), typeof(IService) },
                 Lifetime.Singleton, Resolution.Lazy);
 
-            builder.RegisterFactory(container => new AudioMusicService(_mixerGroup),
-                new[] { typeof(AudioMusicService), typeof(IService) }, 
+            var audioEffectsService = Instantiate(_audioEffectsServicePrefab);
+            builder.RegisterValue(audioEffectsService, new[] {typeof(AudioEffectsService), typeof(IService) });
+
+            builder.RegisterFactory(container => new SceneManagerService(_menuSceneName,container.Resolve<ILoadingScreenService>()),
+                new[] { typeof(SceneManagerService), typeof(IService) },
                 Lifetime.Singleton, Resolution.Lazy);
         }
     }

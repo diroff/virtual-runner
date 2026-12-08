@@ -7,10 +7,8 @@ namespace Services
 {
     public class AudioEffectsService : MonoBehaviour, IService
     {
-        [SerializeField] private AudioPlayer _uiNavigationPlayer;
         [SerializeField] private AudioPlayer _uiConfirmPlayer;
         [SerializeField] private AudioPlayer _uiCancelPlayer;
-        [SerializeField] private AudioPlayer _tvNoicePlayer;
 
         private AudioSource _audioSource;
 
@@ -20,11 +18,6 @@ namespace Services
 
             DontDestroyOnLoad(gameObject);
             return UniTask.CompletedTask;
-        }
-
-        public void PlayUINavigation()
-        {
-            _uiNavigationPlayer?.PlayOneShot();
         }
 
         public void PlayUIConfirm()
@@ -37,9 +30,9 @@ namespace Services
             _uiCancelPlayer?.PlayOneShot();
         }
 
-        public void PlayTvNoise()
+        public void PlayCustomSound(AudioClip clip)
         {
-            _tvNoicePlayer?.PlayOneShot();
+            _audioSource.PlayOneShot(clip);
         }
     }
 }

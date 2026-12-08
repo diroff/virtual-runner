@@ -5079,6 +5079,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4168771553805871203, guid: 555312e218979384094c626a8ed5d666, type: 3}
       insertIndex: 4
       addedObject: {fileID: 846570865}
+    - targetCorrespondingSourceObject: {fileID: 4168771553805871203, guid: 555312e218979384094c626a8ed5d666, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 846570866}
   m_SourcePrefab: {fileID: 100100000, guid: 555312e218979384094c626a8ed5d666, type: 3}
 --- !u!224 &846570862 stripped
 RectTransform:
@@ -5118,6 +5121,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _sceneName: GameplayClassic
+--- !u!114 &846570866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 846570863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4f3903200d846b88f13b62fb974c891, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Common.Components.UI.UIConfirmAudioHandler
+  _button: {fileID: 846570865}
 --- !u!1001 &868106599
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9037,6 +9053,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4168771553805871203, guid: 555312e218979384094c626a8ed5d666, type: 3}
       insertIndex: 4
       addedObject: {fileID: 1621129787}
+    - targetCorrespondingSourceObject: {fileID: 4168771553805871203, guid: 555312e218979384094c626a8ed5d666, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1621129788}
   m_SourcePrefab: {fileID: 100100000, guid: 555312e218979384094c626a8ed5d666, type: 3}
 --- !u!224 &1621129784 stripped
 RectTransform:
@@ -9075,6 +9094,19 @@ MonoBehaviour:
   _onClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1621129788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1621129785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45ed78b3bb504856be3259c08c1e8b37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Common.Components.UI.UICancelAudioHandler
+  _button: {fileID: 1621129787}
 --- !u!1 &1639800959
 GameObject:
   m_ObjectHideFlags: 0
@@ -10074,6 +10106,10 @@ PrefabInstance:
       propertyPath: m_StepOffset
       value: 0.1
       objectReference: {fileID: 0}
+    - target: {fileID: 5300340958848193494, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
+      propertyPath: _health
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 5744692675849553520, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
       propertyPath: m_fontSize
       value: 1.75
@@ -10131,6 +10167,7 @@ PrefabInstance:
     - {fileID: 3527408573563116516, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
     - {fileID: 2928702242218069202, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
     - {fileID: 653421643333995689, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
+    - {fileID: 4571715147153579078, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 270519200205191927, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}

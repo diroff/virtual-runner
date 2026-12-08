@@ -38,8 +38,6 @@ namespace Services
 
         public async UniTask ShowAsync(float duration = 0.5F)
         {
-            _audioEffectsService?.PlayTvNoise();
-
             StopAmbientNoiseFluctuation();
 
             if (_tvNoiseMaterial != null)

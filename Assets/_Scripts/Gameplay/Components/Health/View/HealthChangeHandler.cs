@@ -8,6 +8,8 @@ namespace Gameplay.Components.Health.View
         [SerializeField] private HealthComponent _health;
         [SerializeField] private AudioPlayer _hitAudioPlayer;
 
+        private float _lastValue;
+
         private void OnEnable()
         {
             _health.OnHealthChanged += OnHealthChanged;
@@ -20,6 +22,12 @@ namespace Gameplay.Components.Health.View
 
         private void OnHealthChanged(float current, float maxHealth)
         {
+            if (_lastValue == 0)
+                return;
+
+            if (current > _lastValue)
+                return;
+
             _hitAudioPlayer?.PlayOneShot();
         }
     }
