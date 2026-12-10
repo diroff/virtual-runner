@@ -32,10 +32,7 @@ namespace Gameplay.Mechanics.Obstacles
                 _obstacle = GetComponentInParent<ObstacleBase>();
 
             if (_visualRoot == null)
-            {
-                Debug.LogError($"{nameof(ObstaclesView)}: Visual Root is not assigned.", this);
                 return;
-            }
 
             _initialPosition = _visualRoot.localPosition;
             _initialRotation = _visualRoot.localRotation;

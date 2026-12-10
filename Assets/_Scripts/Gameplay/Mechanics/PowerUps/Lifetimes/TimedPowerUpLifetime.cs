@@ -8,7 +8,9 @@ namespace Gameplay.Mechanics.PowerUps.Lifetimes
 {
     public sealed class TimedPowerUpLifetime : PowerUpLifetimeBase
     {
-        private CancellationTokenSource _timer;
+        private const float TICK_INTERVAL = 0.1f;
+
+        private CancellationTokenSource _countdownCancellationTokenSource;
         private float _remaining;
         private float _startedAt;
 
@@ -16,6 +18,8 @@ namespace Gameplay.Mechanics.PowerUps.Lifetimes
         public float Remaining => !IsRunning ? 0f : IsPaused
             ? _remaining
             : Mathf.Max(0f, _remaining - (Time.time - _startedAt));
+
+        public event Action OnTick;
 
         protected override bool CanStart(PowerUpLevelSettings settings) => settings.Duration > 0f;
 
@@ -70,26 +74,36 @@ namespace Gameplay.Mechanics.PowerUps.Lifetimes
         {
             CancelCountdown();
             _startedAt = Time.time;
-            _timer = new CancellationTokenSource();
-            WaitForExpiration(_remaining, _timer.Token).Forget();
+            _countdownCancellationTokenSource = new CancellationTokenSource();
+            RunCountdownAsync(_countdownCancellationTokenSource.Token).Forget();
         }
 
         private void CancelCountdown()
         {
-            _timer?.Cancel();
-            _timer?.Dispose();
-            _timer = null;
+            _countdownCancellationTokenSource?.Cancel();
+            _countdownCancellationTokenSource?.Dispose();
+            _countdownCancellationTokenSource = null;
         }
 
-        private async UniTask WaitForExpiration(float duration, CancellationToken cancellationToken)
+        private async UniTask RunCountdownAsync(CancellationToken cancellationToken)
         {
-            try
+            while (IsRunning && !IsPaused && !cancellationToken.IsCancellationRequested)
             {
-                await UniTask.Delay(TimeSpan.FromSeconds(duration), cancellationToken: cancellationToken);
-                if (!cancellationToken.IsCancellationRequested && IsRunning && !IsPaused)
+                var delay = TimeSpan.FromSeconds(Mathf.Min(Remaining, TICK_INTERVAL));
+                var isCanceled = await UniTask.Delay(delay, cancellationToken: cancellationToken)
+                    .SuppressCancellationThrow();
+
+                if (isCanceled || cancellationToken.IsCancellationRequested)
+                    return;
+
+                if (Remaining <= 0f)
+                {
                     Expire();
+                    return;
+                }
+
+                OnTick?.Invoke();
             }
-            catch (OperationCanceledException) { }
         }
     }
 }
