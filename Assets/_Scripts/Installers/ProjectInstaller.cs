@@ -34,6 +34,14 @@ namespace Installers
             builder.RegisterFactory(container => new SceneManagerService(_menuSceneName,container.Resolve<ILoadingScreenService>()),
                 new[] { typeof(SceneManagerService), typeof(IService) },
                 Lifetime.Singleton, Resolution.Lazy);
+
+            builder.RegisterType(typeof(XRHeadTrackingService),
+                new[] { typeof(IXRHeadTrackingService) },
+                Lifetime.Singleton, Resolution.Lazy);
+
+            builder.RegisterFactory(container => new PlayerCalibrationService(container.Resolve<IXRHeadTrackingService>()),
+                new[] { typeof(IPlayerCalibrationService), typeof(PlayerCalibrationService) },
+                Lifetime.Singleton, Resolution.Lazy);
         }
     }
 }

@@ -1,4 +1,6 @@
+using System.Threading;
 using Abstractions.Interfaces;
+using Cysharp.Threading.Tasks;
 using Reflex.Attributes;
 using Reflex.Core;
 using Services;
@@ -8,20 +10,28 @@ namespace Installers
 {
     public class Bootstrap : MonoBehaviour
     {
-        private Container _container;
+        [SerializeField] private string _calibrationSceneName = "Calibration";
 
         [Inject]
-        private async void Initialize(Container container)
+        private void Initialize(Container container)
         {
-            _container = container;
+            InitializeAsync(container, this.GetCancellationTokenOnDestroy()).Forget();
+        }
 
-            var services = _container.All<IService>();
-
-            foreach (var service in services)
+        private async UniTask InitializeAsync(Container container, CancellationToken cancellationToken)
+        {
+            foreach (var service in container.All<IService>())
+            {
+                cancellationToken.ThrowIfCancellationRequested();
                 await service.Initialize();
+            }
 
-            var sceneManager = _container.Resolve<SceneManagerService>();
-            await sceneManager.LoadMenuSceneAsync();
+            cancellationToken.ThrowIfCancellationRequested();
+            var sceneManager = container.Resolve<SceneManagerService>();
+            if (container.Resolve<IPlayerCalibrationService>().HasCalibration)
+                await sceneManager.LoadMenuSceneAsync();
+            else
+                sceneManager.LoadScene(_calibrationSceneName);
         }
     }
 }
