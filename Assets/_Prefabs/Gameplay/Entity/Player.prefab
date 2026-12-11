@@ -14983,8 +14983,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Components.XRCharacterControllerHeight
   _xrOrigin: {fileID: 310077405046471542}
   _controller: {fileID: 4785459082176657472}
-  _minHeight: 0.5
-  _maxHeight: 2.5
+  _minHeight: 1.25
+  _maxHeight: 2.25
 --- !u!114 &6512236035818199626
 MonoBehaviour:
   m_ObjectHideFlags: 0

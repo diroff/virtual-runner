@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7882792079510313309
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1723495134796165563}
+  m_Layer: 0
+  m_Name: ClearencePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1723495134796165563
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7882792079510313309}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.737, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4561513214816141897}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2144340649392146890
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -82,8 +113,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2490484461983943555, guid: ba2da711dbb9ff44dbc45f6b9c964733, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 1723495134796165563}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8460827787073235513, guid: ba2da711dbb9ff44dbc45f6b9c964733, type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 2421538406005273307}
     - targetCorrespondingSourceObject: {fileID: 8460827787073235513, guid: ba2da711dbb9ff44dbc45f6b9c964733, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8557445834587616389}
@@ -91,11 +128,33 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 9005077192805518034}
   m_SourcePrefab: {fileID: 100100000, guid: ba2da711dbb9ff44dbc45f6b9c964733, type: 3}
+--- !u!4 &4561513214816141897 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2490484461983943555, guid: ba2da711dbb9ff44dbc45f6b9c964733, type: 3}
+  m_PrefabInstance: {fileID: 2144340649392146890}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &7541520010262488051 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8460827787073235513, guid: ba2da711dbb9ff44dbc45f6b9c964733, type: 3}
   m_PrefabInstance: {fileID: 2144340649392146890}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2421538406005273307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7541520010262488051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecac316f8ecf4827afa7ee583ff1b687, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Components.Obstacles.CalibratedObstacleScale
+  _heightRoot: {fileID: 4561513214816141897}
+  _floorPoint: {fileID: 4561513214816141897}
+  _clearancePoint: {fileID: 1723495134796165563}
+  _profile: {fileID: 11400000, guid: fb49b8b81fee78948a76c3dda3eadd2d, type: 2}
+  _baseScaleY: 2.3
 --- !u!65 &8557445834587616389
 BoxCollider:
   m_ObjectHideFlags: 0
