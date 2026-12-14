@@ -16,7 +16,7 @@ MonoBehaviour:
   _slot: 2
   _levels:
   - Duration: 0
-    Charges: 100
+    Charges: 4
     UpgradeCost: 100
   - Duration: 0
     Charges: 8

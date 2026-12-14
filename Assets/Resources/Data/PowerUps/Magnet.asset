@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: Magnet
   _slot: 1
   _levels:
-  - Duration: 60
+  - Duration: 6
     Charges: 0
     UpgradeCost: 100
   - Duration: 12

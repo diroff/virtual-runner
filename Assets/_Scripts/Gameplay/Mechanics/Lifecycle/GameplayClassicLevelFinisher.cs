@@ -1,5 +1,4 @@
 using Gameplay.Components.Health;
-using Gameplay.Mechanics.Creatures;
 using UnityEngine;
 
 namespace Gameplay.Mechanics.Lifecycle
@@ -8,18 +7,14 @@ namespace Gameplay.Mechanics.Lifecycle
     {
         private HealthComponent _playerHealth;
 
-        protected override void Awake()
+        protected virtual void Awake()
         {
-            base.Awake();
-
             _playerHealth = Player.GetComponentInChildren<HealthComponent>();
             _playerHealth.OnDied += OnPlayerDied;
         }
 
-        protected override void OnDestroy()
+        protected virtual void OnDestroy()
         {
-            base.OnDestroy();
-
             if (_playerHealth != null)
                 _playerHealth.OnDied -= OnPlayerDied;
         }

@@ -20,10 +20,14 @@ namespace Installers
 
         private async UniTask InitializeAsync(Container container, CancellationToken cancellationToken)
         {
+            var saveLoadService = container.Resolve<SaveLoadService>();
+            await saveLoadService.Initialize();
+
             foreach (var service in container.All<IService>())
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                await service.Initialize();
+                if (!ReferenceEquals(service, saveLoadService))
+                    await service.Initialize();
             }
 
             cancellationToken.ThrowIfCancellationRequested();

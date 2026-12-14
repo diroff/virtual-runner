@@ -6,13 +6,32 @@ namespace Gameplay.Models
 {
     public sealed class PowerUpProgression
     {
-        private readonly Dictionary<string, int> _levels;
+        private Dictionary<string, int> _levels;
 
         public event Action<string, int> OnLevelChanged;
 
         public PowerUpProgression(Dictionary<string, int> levels)
         {
-            _levels = levels ?? throw new ArgumentNullException(nameof(levels));
+            _levels = levels;
+        }
+
+        public void ReplaceLevels(Dictionary<string, int> levels)
+        {
+            if (ReferenceEquals(_levels, levels))
+                return;
+
+            var previousLevels = _levels;
+            _levels = levels;
+            var ids = new HashSet<string>(previousLevels.Keys);
+            ids.UnionWith(_levels.Keys);
+
+            foreach (string id in ids)
+            {
+                int previous = previousLevels.GetValueOrDefault(id, 1);
+                int current = _levels.GetValueOrDefault(id, 1);
+                if (previous != current)
+                    OnLevelChanged?.Invoke(id, current);
+            }
         }
 
         public int GetLevel(PowerUpDefinition definition)
@@ -20,9 +39,7 @@ namespace Gameplay.Models
             if (definition == null || string.IsNullOrWhiteSpace(definition.Id))
                 return 1;
 
-            return _levels.TryGetValue(definition.Id, out int level)
-                ? Math.Max(1, Math.Min(level, Math.Max(1, definition.MaxLevel)))
-                : 1;
+            return Math.Max(1, Math.Min(_levels.GetValueOrDefault(definition.Id, 1), definition.MaxLevel));
         }
 
         public bool TrySetLevel(PowerUpDefinition definition, int level)

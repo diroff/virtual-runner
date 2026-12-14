@@ -9,6 +9,7 @@ namespace Data
         public ProgressData Progress = new();
         public SettingsData Settings = new();
         public PowerUpProgressData PowerUps = new();
+        public long WalletBalance;
     }
 
     [Serializable]

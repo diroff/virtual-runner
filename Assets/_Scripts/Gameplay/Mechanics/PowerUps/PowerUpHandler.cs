@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using Data.PowerUps;
+using Gameplay.Models;
+using Reflex.Attributes;
 using UnityEngine;
 
 namespace Gameplay.Mechanics.PowerUps
@@ -9,6 +11,8 @@ namespace Gameplay.Mechanics.PowerUps
     {
         [SerializeField] private PowerUpContext _context;
         [SerializeField] private PowerUpBase[] _powerUps;
+
+        [Inject] private PowerUpProgression _progression;
 
         private readonly Dictionary<PowerUpDefinition, PowerUpBase> _registered = new();
         private readonly Dictionary<PowerUpSlot, PowerUpBase> _occupied = new();
@@ -30,7 +34,13 @@ namespace Gameplay.Mechanics.PowerUps
 
         public int GetLevel(PowerUpDefinition definition)
         {
-            return definition != null && _levels.TryGetValue(definition.Id, out int level) ? level : 1;
+            if (definition == null || string.IsNullOrWhiteSpace(definition.Id))
+                return 1;
+
+            if (_levels.TryGetValue(definition.Id, out int level))
+                return Mathf.Clamp(level, 1, Mathf.Max(1, definition.MaxLevel));
+
+            return _progression.GetLevel(definition);
         }
 
         public bool StartHandling()

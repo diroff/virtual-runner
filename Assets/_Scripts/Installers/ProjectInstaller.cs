@@ -1,4 +1,5 @@
 using Abstractions.Interfaces;
+using Gameplay.Models;
 using Reflex.Core;
 using Reflex.Enums;
 using Services;
@@ -16,8 +17,25 @@ namespace Installers
 
         public void InstallBindings(ContainerBuilder builder)
         {
-            builder.RegisterType(typeof(WalletService),
-                new[] { typeof(IService) }, 
+            builder.RegisterType(typeof(JsonToFileStorageService),
+                new[] { typeof(IStorageService) },
+                Lifetime.Singleton, Resolution.Lazy);
+
+            builder.RegisterFactory(container => new SaveLoadService(container.Resolve<IStorageService>()),
+                new[] { typeof(SaveLoadService), typeof(IService) },
+                Lifetime.Singleton, Resolution.Lazy);
+
+            builder.RegisterFactory(container => new WalletService(container.Resolve<SaveLoadService>()),
+                new[] { typeof(WalletService), typeof(IService) },
+                Lifetime.Singleton, Resolution.Lazy);
+
+            builder.RegisterFactory(container => new PowerUpUpgradeService(
+                    container.Resolve<SaveLoadService>(), container.Resolve<WalletService>()),
+                new[] { typeof(PowerUpUpgradeService), typeof(IService) },
+                Lifetime.Singleton, Resolution.Lazy);
+
+            builder.RegisterFactory(container => container.Resolve<PowerUpUpgradeService>().Progression,
+                new[] { typeof(PowerUpProgression) },
                 Lifetime.Singleton, Resolution.Lazy);
 
             builder.RegisterType(typeof(LoadingScreenStubService), 

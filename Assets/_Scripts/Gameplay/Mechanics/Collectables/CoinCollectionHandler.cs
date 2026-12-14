@@ -22,6 +22,7 @@ namespace Gameplay.Mechanics.Collectables
         private Wallet _sessionWallet;
         private readonly Dictionary<UnityEngine.Object, float> _multiplierContributions = new();
         private float _baseMultiplier;
+        private bool _isCollecting;
 
         public float Multiplier => _multiplier;
         public IReadOnlyCollection<CoinCollector> Collectors => _registeredCollectors;
@@ -36,6 +37,7 @@ namespace Gameplay.Mechanics.Collectables
         public void Initialize(Wallet sessionWallet)
         {
             _sessionWallet = sessionWallet ?? throw new ArgumentNullException(nameof(sessionWallet));
+            _isCollecting = true;
             OnWalletInitialized?.Invoke(_sessionWallet);
         }
 
@@ -64,6 +66,11 @@ namespace Gameplay.Mechanics.Collectables
                 collector.OnCoinCollected -= HandleCoinCollected;
 
             _registeredCollectors.Clear();
+        }
+
+        public void StopCollection()
+        {
+            _isCollecting = false;
         }
 
         public bool RegisterCollector(CoinCollector collector)
@@ -143,7 +150,7 @@ namespace Gameplay.Mechanics.Collectables
 
         private void HandleCoinCollected(Coin coin)
         {
-            if (_sessionWallet == null || coin == null)
+            if (!_isCollecting || _sessionWallet == null || coin == null)
                 return;
 
             long reward = (long)Math.Floor(coin.Value * (double)_multiplier);

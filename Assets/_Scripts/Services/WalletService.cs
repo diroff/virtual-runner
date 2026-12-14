@@ -1,12 +1,13 @@
+using System;
 using Abstractions.Interfaces;
 using Cysharp.Threading.Tasks;
 using Gameplay.Models;
-using System;
 
 namespace Services
 {
     public class WalletService : IService
     {
+        private readonly SaveLoadService _saveLoadService;
         private Wallet _wallet;
 
         public Wallet Wallet => _wallet;
@@ -16,49 +17,40 @@ namespace Services
         public event Action<long> OnMoneyAdded;
         public event Action<long> OnMoneyRemoved;
 
+        public WalletService(SaveLoadService saveLoadService)
+        {
+            _saveLoadService = saveLoadService;
+        }
+
         public UniTask Initialize()
         {
-            long savedBalance = LoadBalance();
+            if (_wallet != null)
+                return UniTask.CompletedTask;
 
-            _wallet = new Wallet(savedBalance);
+            _wallet = new Wallet(_saveLoadService.Data.WalletBalance);
             _wallet.OnBalanceChanged += HandleBalanceChanged;
             _wallet.OnMoneyAdded += HandleMoneyAdded;
             _wallet.OnMoneyRemoved += HandleMoneyRemoved;
+            _saveLoadService.OnLoaded += HandleLoaded;
 
             return UniTask.CompletedTask;
         }
 
-        public bool CanAfford(long amount)
-        {
-            return _wallet != null && _wallet.CanAfford(amount);
-        }
+        public bool CanAfford(long amount) => _wallet != null && _wallet.CanAfford(amount);
+        public void Add(long amount) => _wallet.Add(amount);
+        public void Remove(long amount) => _wallet.Remove(amount);
+        public bool TrySpend(long amount) => _wallet.TrySpend(amount);
+        public void SetBalance(long balance) => _wallet.SetBalance(balance);
 
-        public void Add(long amount)
+        public UniTask<bool> AddAndSaveAsync(long amount)
         {
-            EnsureInitialized();
-            _wallet.Add(amount);
-        }
-
-        public void Remove(long amount)
-        {
-            EnsureInitialized();
-            _wallet.Remove(amount);
-        }
-
-        public bool TrySpend(long amount)
-        {
-            EnsureInitialized();
-            return _wallet.TrySpend(amount);
-        }
-
-        public void SetBalance(long balance)
-        {
-            EnsureInitialized();
-            _wallet.SetBalance(balance);
+            Add(amount);
+            return _saveLoadService.TrySaveAsync();
         }
 
         private void HandleBalanceChanged(long previousBalance, long currentBalance)
         {
+            _saveLoadService.Data.WalletBalance = currentBalance;
             OnBalanceChanged?.Invoke(previousBalance, currentBalance);
         }
 
@@ -72,16 +64,9 @@ namespace Services
             OnMoneyRemoved?.Invoke(amount);
         }
 
-        private void EnsureInitialized()
+        private void HandleLoaded()
         {
-            if (_wallet == null)
-                throw new InvalidOperationException($"{nameof(WalletService)} has not been initialized.");
-        }
-
-        private long LoadBalance()
-        {
-
-            return 0;
+            _wallet.SetBalance(_saveLoadService.Data.WalletBalance);
         }
     }
 }

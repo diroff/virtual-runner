@@ -61,13 +61,13 @@ namespace Gameplay.Mechanics.UI
 
             Unsubscribe();
             _subscribedFinisher = _levelFinisher;
-            _subscribedFinisher.OnBeforeFinished += OnLevelFinished;
+            _subscribedFinisher.OnAfterFinished += OnLevelFinished;
         }
 
         private void Unsubscribe()
         {
             if (_subscribedFinisher != null)
-                _subscribedFinisher.OnBeforeFinished -= OnLevelFinished;
+                _subscribedFinisher.OnAfterFinished -= OnLevelFinished;
 
             _subscribedFinisher = null;
         }

@@ -12,7 +12,13 @@ namespace Services
         {
             string path = BuildPath(key);
             string json = JsonConvert.SerializeObject(data, Formatting.Indented);
-            await File.WriteAllTextAsync(path, json);
+            string temporaryPath = path + ".tmp";
+            await File.WriteAllTextAsync(temporaryPath, json);
+
+            if (File.Exists(path))
+                File.Replace(temporaryPath, path, null);
+            else
+                File.Move(temporaryPath, path);
         }
 
         public async UniTask<T> LoadAsync<T>(string key)

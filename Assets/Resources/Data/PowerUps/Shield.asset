@@ -28,5 +28,5 @@ MonoBehaviour:
     Charges: 4
     UpgradeCost: 1500
   - Duration: 5
-    Charges: 0
+    Charges: 5
     UpgradeCost: 3000

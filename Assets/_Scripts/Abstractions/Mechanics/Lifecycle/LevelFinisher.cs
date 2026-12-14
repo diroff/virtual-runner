@@ -12,36 +12,39 @@ namespace Abstractions.Mechanics.Lifecycle
         [SerializeField] private UnityEvent _onAfterFinish;
 
         private bool _isFinished;
-        private CancellationTokenSource _cts;
 
         public UnityAction OnBeforeFinished;
         public UnityAction OnAfterFinished;
 
-        protected virtual void Awake()
-        {
-            _cts = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
-        }
-
-        protected virtual void OnDestroy()
-        {
-            _cts?.Cancel();
-            _cts?.Dispose();
-        }
-
         public async UniTaskVoid ExecuteFinishAsync(CancellationToken cancellationToken = default)
         {
-            if (_isFinished) return;
+            var lifetimeToken = destroyCancellationToken;
+            if (_isFinished || lifetimeToken.IsCancellationRequested || cancellationToken.IsCancellationRequested)
+                return;
+
             _isFinished = true;
+            var linkedSource = cancellationToken.CanBeCanceled
+                ? CancellationTokenSource.CreateLinkedTokenSource(lifetimeToken, cancellationToken)
+                : null;
+            var token = linkedSource?.Token ?? lifetimeToken;
 
-            _onBeforeFinish?.Invoke();
-            OnBeforeFinished?.Invoke();
-            OnBeforeFinish();
+            try
+            {
+                _onBeforeFinish?.Invoke();
+                OnBeforeFinished?.Invoke();
+                OnBeforeFinish();
 
-            await OnFinishProcessAsync(_cts.Token);
+                if (await OnFinishProcessAsync(token).SuppressCancellationThrow() || token.IsCancellationRequested)
+                    return;
 
-            OnAfterFinish();
-            _onAfterFinish?.Invoke();
-            OnAfterFinished?.Invoke();
+                OnAfterFinish();
+                _onAfterFinish?.Invoke();
+                OnAfterFinished?.Invoke();
+            }
+            finally
+            {
+                linkedSource?.Dispose();
+            }
         }
 
         protected virtual void OnBeforeFinish() { }
