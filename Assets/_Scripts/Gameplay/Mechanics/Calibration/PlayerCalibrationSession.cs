@@ -25,6 +25,7 @@ namespace Gameplay.Mechanics.Calibration
         public CalibrationCaptureError Error { get; private set; }
         public bool CanCapture => isActiveAndEnabled && State == CalibrationState.WaitingForCapture;
         public bool HasDraft => State == CalibrationState.Adjusting;
+        public bool CanRecapture => CanCapture || (isActiveAndEnabled && HasDraft);
         public bool IsHeightOnly => _isHeightOnly;
         public bool CanIncreaseHeight => HasDraft && StandingHeight < PlayerCalibrationData.MAXIMUM_HEIGHT;
         public bool CanDecreaseHeight => HasDraft && StandingHeight > PlayerCalibrationData.MINIMUM_HEIGHT;
@@ -86,10 +87,10 @@ namespace Gameplay.Mechanics.Calibration
 
         public void Recapture()
         {
-            if (!HasDraft)
+            if (!CanRecapture)
                 return;
 
-            _heightOffset = HeightOffset;
+            _heightOffset = 0f;
             ResetDraft();
             SetState(CalibrationState.WaitingForCapture);
         }
