@@ -33,6 +33,10 @@ namespace Gameplay.Mechanics.PowerUps.Effects
         private bool _actionEnabledHere;
         private bool _beamActive;
 
+        public bool IsBeamActive => _beamActive;
+
+        public event Action<bool> OnBeamActiveChanged;
+
         protected override bool OnStart(PowerUpContext context, PowerUpLevelSettings settings, PowerUpLifetimeBase lifetime)
         {
             if (_beamOrigin == null || _targeting == null || _holdAction == null ||
@@ -102,9 +106,11 @@ namespace Gameplay.Mechanics.PowerUps.Effects
             _beamActive = true;
             _lifetime.Resume();
             _cts = new CancellationTokenSource();
-            Debug.Log("Start loop");
             _magnetAudioLoopPlayer.StartLoop();
-            UpdateBeam(_cts.Token).Forget();
+
+            var cancellationToken = _cts.Token;
+            OnBeamActiveChanged?.Invoke(true);
+            UpdateBeam(cancellationToken).Forget();
         }
 
         private void StopBeam()
@@ -122,6 +128,8 @@ namespace Gameplay.Mechanics.PowerUps.Effects
             _found.Clear();
             _release.Clear();
             _lifetime?.Pause();
+
+            OnBeamActiveChanged?.Invoke(false);
         }
 
         private async UniTask UpdateBeam(CancellationToken token)

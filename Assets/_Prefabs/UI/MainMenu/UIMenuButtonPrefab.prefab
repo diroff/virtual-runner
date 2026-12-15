@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4579520964101130876}
   - component: {fileID: 7216375374465823225}
   - component: {fileID: 8315541052481753068}
+  - component: {fileID: 8227965650341198832}
   m_Layer: 5
   m_Name: UIMenuButtonPrefab
   m_TagString: Untagged
@@ -159,6 +160,22 @@ MonoBehaviour:
   _scaleMultiplier: 1.08
   _duration: 0.15
   _ease: 6
+--- !u!114 &8227965650341198832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4168771553805871203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fedba46697a949a0bfaa4ac6c3a9cada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Common.Components.UI.Haptics.UIButtonHoverHapticHandler
+  _button: {fileID: 0}
+  _pulse:
+    _amplitude: 0.18
+    _duration: 0.025
 --- !u!1 &6741658448551406162
 GameObject:
   m_ObjectHideFlags: 0

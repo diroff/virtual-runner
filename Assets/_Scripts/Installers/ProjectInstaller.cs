@@ -4,8 +4,14 @@ using Data.Quests;
 using Reflex.Core;
 using Reflex.Enums;
 using Services;
+using Services.Haptics;
 using UnityEngine;
 using UnityEngine.Audio;
+#if UNITY_EDITOR || VR_OPENXR_HAPTICS
+using UnityEngine.InputSystem;
+using UnityEngine.XR.Management;
+using UnityEngine.XR.OpenXR;
+#endif
 using Resolution = Reflex.Enums.Resolution;
 
 namespace Installers
@@ -16,6 +22,12 @@ namespace Installers
         [SerializeField] private AudioMixerGroup _mixerGroup;
         [SerializeField] private AudioEffectsService _audioEffectsServicePrefab;
         [SerializeField] private QuestCatalog _questCatalog;
+
+#if UNITY_EDITOR || VR_OPENXR_HAPTICS
+        [Header("OpenXR Haptics")]
+        [SerializeField] private InputActionReference _leftHapticAction;
+        [SerializeField] private InputActionReference _rightHapticAction;
+#endif
 
         public void InstallBindings(ContainerBuilder builder)
         {
@@ -63,6 +75,9 @@ namespace Installers
                 new[] { typeof(SceneManagerService), typeof(IService) },
                 Lifetime.Singleton, Resolution.Lazy);
 
+            builder.RegisterFactory(_ => new XRHapticsService(CreateHapticOutput()),
+                new[] { typeof(IHapticsService) }, Lifetime.Singleton, Resolution.Lazy);
+
             builder.RegisterType(typeof(XRHeadTrackingService),
                 new[] { typeof(IXRHeadTrackingService) },
                 Lifetime.Singleton, Resolution.Lazy);
@@ -70,6 +85,16 @@ namespace Installers
             builder.RegisterFactory(container => new PlayerCalibrationService(container.Resolve<IXRHeadTrackingService>()),
                 new[] { typeof(IPlayerCalibrationService), typeof(PlayerCalibrationService) },
                 Lifetime.Singleton, Resolution.Lazy);
+        }
+
+        private IHapticOutput CreateHapticOutput()
+        {
+#if UNITY_EDITOR || VR_OPENXR_HAPTICS
+            if (XRGeneralSettings.Instance?.Manager?.activeLoader is OpenXRLoader &&
+                _leftHapticAction != null && _rightHapticAction != null)
+                return new OpenXRHapticOutput(_leftHapticAction, _rightHapticAction);
+#endif
+            return new XRHapticOutput();
         }
     }
 }

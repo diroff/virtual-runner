@@ -1479,6 +1479,10 @@ PrefabInstance:
       propertyPath: _button
       value: 
       objectReference: {fileID: 217645490}
+    - target: {fileID: 8227965650341198832, guid: 555312e218979384094c626a8ed5d666, type: 3}
+      propertyPath: _button
+      value: 
+      objectReference: {fileID: 217645490}
     - target: {fileID: 8315541052481753068, guid: 555312e218979384094c626a8ed5d666, type: 3}
       propertyPath: _button
       value: 
@@ -5835,6 +5839,10 @@ PrefabInstance:
       value: UIStartClassicButton
       objectReference: {fileID: 0}
     - target: {fileID: 7216375374465823225, guid: 555312e218979384094c626a8ed5d666, type: 3}
+      propertyPath: _button
+      value: 
+      objectReference: {fileID: 846570865}
+    - target: {fileID: 8227965650341198832, guid: 555312e218979384094c626a8ed5d666, type: 3}
       propertyPath: _button
       value: 
       objectReference: {fileID: 846570865}
@@ -10201,6 +10209,10 @@ PrefabInstance:
       propertyPath: _button
       value: 
       objectReference: {fileID: 1621129787}
+    - target: {fileID: 8227965650341198832, guid: 555312e218979384094c626a8ed5d666, type: 3}
+      propertyPath: _button
+      value: 
+      objectReference: {fileID: 1621129787}
     - target: {fileID: 8315541052481753068, guid: 555312e218979384094c626a8ed5d666, type: 3}
       propertyPath: _button
       value: 
@@ -11769,6 +11781,10 @@ PrefabInstance:
       propertyPath: m_RequestedTrackingOriginMode
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 675833368317698616, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
+      propertyPath: _health
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 1447473340538176298, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -11877,6 +11893,8 @@ PrefabInstance:
     - {fileID: 1064081074450196914, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
     - {fileID: 8826916130618296557, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
     - {fileID: 8175204265637826682, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
+    - {fileID: 675833368317698616, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
+    - {fileID: 6967445737643148924, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
     m_RemovedGameObjects:
     - {fileID: 2713888823736166233, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
     - {fileID: 3527408573563116516, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}

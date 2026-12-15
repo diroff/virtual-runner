@@ -4,6 +4,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Abstractions.UI
@@ -27,6 +28,7 @@ namespace Abstractions.UI
         public event Action OnClickStarted;
         public event Action OnClicked;
         public event Action<bool> OnHoverChanged;
+        public event Action<PointerEventData> OnPointerEntered;
         public event Action<bool> OnPressChanged;
         public event Action<bool> OnSelectionChanged;
         public event Action<bool> OnInteractableChanged;
@@ -44,6 +46,12 @@ namespace Abstractions.UI
                 return;
 
             Button = _button != null ? _button : GetComponent<Button>();
+        }
+
+        protected virtual void Reset()
+        {
+            if (_button == null)
+                _button = GetComponent<Button>();
         }
 
         protected virtual void Awake()
@@ -68,6 +76,7 @@ namespace Abstractions.UI
                 _input = Button.gameObject.AddComponent<UIButtonInput>();
 
             _input.OnStateChanged += RefreshState;
+            _input.OnPointerEntered += HandlePointerEntered;
             Button.onClick.AddListener(InvokeClick);
             RefreshState();
         }
@@ -89,7 +98,10 @@ namespace Abstractions.UI
                 Button.onClick.RemoveListener(InvokeClick);
 
             if (_input != null)
+            {
                 _input.OnStateChanged -= RefreshState;
+                _input.OnPointerEntered -= HandlePointerEntered;
+            }
 
             _input = null;
             CancelClick();
@@ -128,6 +140,12 @@ namespace Abstractions.UI
 
             ExecuteClickAsync(_cts).Forget();
             return true;
+        }
+
+        private void HandlePointerEntered(PointerEventData eventData)
+        {
+            if (CanClick)
+                OnPointerEntered?.Invoke(eventData);
         }
 
         private void InvokeClick()

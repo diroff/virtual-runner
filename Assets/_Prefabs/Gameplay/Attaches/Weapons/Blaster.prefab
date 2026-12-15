@@ -43,6 +43,7 @@ GameObject:
   - component: {fileID: 1460935991105298041}
   - component: {fileID: 800718886845710708}
   - component: {fileID: 2378344304097431324}
+  - component: {fileID: 2987699788267042800}
   m_Layer: 0
   m_Name: Blaster
   m_TagString: Untagged
@@ -102,6 +103,22 @@ MonoBehaviour:
   _blaster: {fileID: 800718886845710708}
   _shotEffect: {fileID: 835870978742465015}
   _shotAudioPlayer: {fileID: 1507727067299152354}
+--- !u!114 &2987699788267042800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2558514330813766545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3412d0b3be2c4382a56975625d306fd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Mechanics.PowerUps.Weapons.BlasterHapticHandler
+  _blaster: {fileID: 800718886845710708}
+  _pulse:
+    _amplitude: 0.6
+    _duration: 0.07
 --- !u!1 &4196162645773532894
 GameObject:
   m_ObjectHideFlags: 0

@@ -13,11 +13,15 @@ namespace Abstractions.UI
 
         protected virtual void Reset()
         {
-            _button = GetComponent<UIButtonBase>();
+            if (_button == null)
+                _button = GetComponentInParent<UIButtonBase>(true);
         }
 
         protected virtual void OnEnable()
         {
+            if (_button == null)
+                _button = GetComponentInParent<UIButtonBase>(true);
+
             _button.OnClickStarted += PlayAudio;
         }
 

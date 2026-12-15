@@ -31,6 +31,7 @@ namespace Gameplay.Mechanics.Collectables
         public event Action<Wallet> OnWalletInitialized;
         public event Action<long> OnCoinsCollected;
         public event Action<Coin> OnCoinCollected;
+        public event Action<Coin, GameObject> OnCoinCollectedFrom;
         public event Action<float> OnMultiplierChanged;
         public event Action<CoinCollector> OnCollectorRegistered;
         public event Action<CoinCollector> OnCollectorUnregistered;
@@ -56,7 +57,7 @@ namespace Gameplay.Mechanics.Collectables
         private void OnDisable()
         {
             foreach (CoinCollector collector in _registeredCollectors)
-                collector.OnCoinCollected -= HandleCoinCollected;
+                collector.OnCoinCollectedFrom -= HandleCoinCollected;
 
             _registeredCollectors.Clear();
         }
@@ -64,7 +65,7 @@ namespace Gameplay.Mechanics.Collectables
         private void OnDestroy()
         {
             foreach (CoinCollector collector in _registeredCollectors)
-                collector.OnCoinCollected -= HandleCoinCollected;
+                collector.OnCoinCollectedFrom -= HandleCoinCollected;
 
             _registeredCollectors.Clear();
         }
@@ -79,7 +80,7 @@ namespace Gameplay.Mechanics.Collectables
             if (collector == null || !_registeredCollectors.Add(collector))
                 return false;
 
-            collector.OnCoinCollected += HandleCoinCollected;
+            collector.OnCoinCollectedFrom += HandleCoinCollected;
             OnCollectorRegistered?.Invoke(collector);
 
             return true;
@@ -90,7 +91,7 @@ namespace Gameplay.Mechanics.Collectables
             if (collector == null || !_registeredCollectors.Remove(collector))
                 return false;
 
-            collector.OnCoinCollected -= HandleCoinCollected;
+            collector.OnCoinCollectedFrom -= HandleCoinCollected;
             OnCollectorUnregistered?.Invoke(collector);
 
             return true;
@@ -149,7 +150,7 @@ namespace Gameplay.Mechanics.Collectables
             OnMultiplierChanged?.Invoke(_multiplier);
         }
 
-        private void HandleCoinCollected(Coin coin)
+        private void HandleCoinCollected(Coin coin, GameObject origin)
         {
             if (!_isCollecting || _sessionWallet == null || coin == null)
                 return;
@@ -164,6 +165,7 @@ namespace Gameplay.Mechanics.Collectables
             _sessionWallet.Add(reward);
             OnCoinsCollected?.Invoke(reward);
             OnCoinCollected?.Invoke(coin);
+            OnCoinCollectedFrom?.Invoke(coin, origin);
         }
     }
 }

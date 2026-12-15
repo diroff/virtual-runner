@@ -39,14 +39,7 @@ namespace Abstractions.Components.Interaction
             return interactor != null;
         }
 
-        public void Interact(GameObject interactor)
-        {
-            if (!CanInteract(interactor))
-                return;
-
-            HandleInteraction(interactor);
-            OnInteracted?.Invoke(interactor);
-        }
+        public void Interact(GameObject interactor) => Interact(interactor, interactor);
 
         public void Hide()
         {
@@ -66,6 +59,20 @@ namespace Abstractions.Components.Interaction
 
         protected abstract void HandleInteraction(GameObject interactor);
 
+        protected virtual void HandleInteraction(GameObject interactor, GameObject origin)
+        {
+            HandleInteraction(interactor);
+        }
+
+        private void Interact(GameObject interactor, GameObject origin)
+        {
+            if (!CanInteract(interactor))
+                return;
+
+            HandleInteraction(interactor, origin);
+            OnInteracted?.Invoke(interactor);
+        }
+
         protected virtual void ResetState()
         {
             if (_interactionZone != null)
@@ -82,7 +89,7 @@ namespace Abstractions.Components.Interaction
             if (!interactor.IsActive)
                 return;
 
-            Interact(interactor.Source);
+            Interact(interactor.Source, interactor.gameObject);
         }
     }
 }

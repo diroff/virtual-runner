@@ -778,6 +778,10 @@ PrefabInstance:
       propertyPath: _button
       value: 
       objectReference: {fileID: 2837917495532620369}
+    - target: {fileID: 8227965650341198832, guid: 555312e218979384094c626a8ed5d666, type: 3}
+      propertyPath: _button
+      value: 
+      objectReference: {fileID: 2837917495532620369}
     - target: {fileID: 8315541052481753068, guid: 555312e218979384094c626a8ed5d666, type: 3}
       propertyPath: _button
       value: 
@@ -1192,6 +1196,10 @@ PrefabInstance:
       propertyPath: _button
       value: 
       objectReference: {fileID: 2138788521510972801}
+    - target: {fileID: 8227965650341198832, guid: 555312e218979384094c626a8ed5d666, type: 3}
+      propertyPath: _button
+      value: 
+      objectReference: {fileID: 2138788521510972801}
     - target: {fileID: 8315541052481753068, guid: 555312e218979384094c626a8ed5d666, type: 3}
       propertyPath: _button
       value: 
@@ -1395,6 +1403,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7216375374465823225, guid: 555312e218979384094c626a8ed5d666, type: 3}
+      propertyPath: _button
+      value: 
+      objectReference: {fileID: 2146876058209836466}
+    - target: {fileID: 8227965650341198832, guid: 555312e218979384094c626a8ed5d666, type: 3}
       propertyPath: _button
       value: 
       objectReference: {fileID: 2146876058209836466}
@@ -1605,6 +1617,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7216375374465823225, guid: 555312e218979384094c626a8ed5d666, type: 3}
+      propertyPath: _button
+      value: 
+      objectReference: {fileID: 3779945731700235092}
+    - target: {fileID: 8227965650341198832, guid: 555312e218979384094c626a8ed5d666, type: 3}
       propertyPath: _button
       value: 
       objectReference: {fileID: 3779945731700235092}

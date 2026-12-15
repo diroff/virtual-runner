@@ -15,6 +15,7 @@ namespace Abstractions.UI
         private Button _button;
 
         public event Action OnStateChanged;
+        public event Action<PointerEventData> OnPointerEntered;
         public bool IsHovered => _hoveredPointers.Count > 0;
         public bool IsPressed => _pressedPointers.Overlaps(_hoveredPointers);
         public bool IsSelected => EventSystem.current != null &&
@@ -46,8 +47,11 @@ namespace Abstractions.UI
 
         public void OnPointerEnter(PointerEventData eventData)
         {
-            _hoveredPointers.Add(eventData.pointerId);
+            bool entered = _hoveredPointers.Add(eventData.pointerId);
             OnStateChanged?.Invoke();
+
+            if (entered)
+                OnPointerEntered?.Invoke(eventData);
         }
 
         public void OnPointerExit(PointerEventData eventData)

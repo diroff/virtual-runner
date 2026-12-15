@@ -8,12 +8,14 @@ namespace Gameplay.Mechanics.Collectables
     {
         [field: SerializeField, Min(1)] public long Value { get; private set; } = 1;
 
-        protected override void HandleInteraction(GameObject interactor)
+        protected override void HandleInteraction(GameObject interactor) => HandleInteraction(interactor, interactor);
+
+        protected override void HandleInteraction(GameObject interactor, GameObject origin)
         {
             base.HandleInteraction(interactor);
 
             var collector = interactor.GetComponentInParent<CoinCollector>();
-            collector?.Collect(this);
+            collector?.Collect(this, origin);
         }
     }
 }

@@ -13,6 +13,12 @@ namespace Abstractions.UI
         protected Tween Tween { get; private set; }
         private bool _isInitialized;
 
+        protected virtual void Reset()
+        {
+            if (_button == null)
+                _button = GetComponentInParent<UIButtonBase>(true);
+        }
+
         protected virtual void OnEnable()
         {
             if (_button == null)

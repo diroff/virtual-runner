@@ -12362,14 +12362,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 856377222319218477, guid: 01e864f4bfa4e7b498dc6f00f30223b8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1269938905024539370}
   m_SourcePrefab: {fileID: 100100000, guid: 01e864f4bfa4e7b498dc6f00f30223b8, type: 3}
+--- !u!1 &191803797931520964 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 856377222319218477, guid: 01e864f4bfa4e7b498dc6f00f30223b8, type: 3}
+  m_PrefabInstance: {fileID: 669657566968933609}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1269938905024539370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 191803797931520964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fd383b349954a3fb646510af6131f6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Mechanics.PowerUps.Effects.ShieldHapticHandler
+  _shield: {fileID: 7286984979380301219}
+  _pulse:
+    _amplitude: 0.4
+    _duration: 0.1
 --- !u!114 &3762249976335683573 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4430742043259577116, guid: 01e864f4bfa4e7b498dc6f00f30223b8, type: 3}
   m_PrefabInstance: {fileID: 669657566968933609}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 191803797931520964}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a4cb8783290c50e45bf2beb9b5256243, type: 3}
@@ -12380,6 +12404,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6241468220599129210, guid: 01e864f4bfa4e7b498dc6f00f30223b8, type: 3}
   m_PrefabInstance: {fileID: 669657566968933609}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7286984979380301219 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7812487758404125002, guid: 01e864f4bfa4e7b498dc6f00f30223b8, type: 3}
+  m_PrefabInstance: {fileID: 669657566968933609}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 191803797931520964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa24eb0c93eef1c479dbbe63f3922856, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Mechanics.PowerUps.Effects.ShieldProtectionEffect
 --- !u!1001 &1301885969297598586
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13427,25 +13462,48 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4841618103130740236, guid: d7fa3ecd6b99faf4c8b6033c4c69cfb3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2431880556379485661}
   m_SourcePrefab: {fileID: 100100000, guid: d7fa3ecd6b99faf4c8b6033c4c69cfb3, type: 3}
 --- !u!114 &811154708060283821 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6786979915057558579, guid: d7fa3ecd6b99faf4c8b6033c4c69cfb3, type: 3}
   m_PrefabInstance: {fileID: 6156982192383121310}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1603594474197582226}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c18512d79e6f1f341954e691886e7e48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Mechanics.PowerUps.Lifetimes.TimedPowerUpLifetime
+--- !u!1 &1603594474197582226 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4841618103130740236, guid: d7fa3ecd6b99faf4c8b6033c4c69cfb3, type: 3}
+  m_PrefabInstance: {fileID: 6156982192383121310}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2431880556379485661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603594474197582226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b65983044e1e4f6a8fb97204d1ed62f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Mechanics.PowerUps.Magnet.MagnetHapticHandler
+  _magnet: {fileID: 7577538986062917457}
+  _hand: 0
+  _amplitude: 0.16
 --- !u!114 &2957520756054207728 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8969701353707436910, guid: d7fa3ecd6b99faf4c8b6033c4c69cfb3, type: 3}
   m_PrefabInstance: {fileID: 6156982192383121310}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1603594474197582226}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a4cb8783290c50e45bf2beb9b5256243, type: 3}
@@ -13456,6 +13514,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 961613888994806321, guid: d7fa3ecd6b99faf4c8b6033c4c69cfb3, type: 3}
   m_PrefabInstance: {fileID: 6156982192383121310}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7577538986062917457 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4348556538157398223, guid: d7fa3ecd6b99faf4c8b6033c4c69cfb3, type: 3}
+  m_PrefabInstance: {fileID: 6156982192383121310}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1603594474197582226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6faf61f7c99f5343ae8897424db37fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Mechanics.PowerUps.Effects.MagnetBeamEffect
 --- !u!1001 &6623344233695854638
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14779,6 +14848,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8806329115733545877, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       insertIndex: -1
       addedObject: {fileID: 927217044431255158}
+    - targetCorrespondingSourceObject: {fileID: 8806329115733545877, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 675833368317698616}
+    - targetCorrespondingSourceObject: {fileID: 8806329115733545877, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6967445737643148924}
     - targetCorrespondingSourceObject: {fileID: 7917674758919744183, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       insertIndex: 1
       addedObject: {fileID: 7841582794862540291}
@@ -15013,6 +15088,39 @@ MonoBehaviour:
   _xrOrigin: {fileID: 310077405046471542}
   _characterController: {fileID: 4785459082176657472}
   _spawnAnchor: {fileID: 0}
+--- !u!114 &675833368317698616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 270519200205191927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7224e3dce61d4b76bad0c57925b7fb8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Components.Health.View.DamageHapticHandler
+  _health: {fileID: 4926343130673719175}
+  _pulse:
+    _amplitude: 0.75
+    _duration: 0.18
+--- !u!114 &6967445737643148924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 270519200205191927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54188b816dc3461ca2e9854c73f6a31e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Mechanics.Collectables.CoinCollectionHapticHandler
+  _leftInteractor: {fileID: 4643271454379059306}
+  _rightInteractor: {fileID: 6289671106585920696}
+  _pulse:
+    _amplitude: 0.25
+    _duration: 0.045
 --- !u!114 &310077405046471542 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9059786329452581396, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
