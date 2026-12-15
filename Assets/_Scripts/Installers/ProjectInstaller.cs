@@ -1,5 +1,6 @@
 using Abstractions.Interfaces;
 using Gameplay.Models;
+using Data.Quests;
 using Reflex.Core;
 using Reflex.Enums;
 using Services;
@@ -14,6 +15,7 @@ namespace Installers
         [SerializeField] private string _menuSceneName;
         [SerializeField] private AudioMixerGroup _mixerGroup;
         [SerializeField] private AudioEffectsService _audioEffectsServicePrefab;
+        [SerializeField] private QuestCatalog _questCatalog;
 
         public void InstallBindings(ContainerBuilder builder)
         {
@@ -23,6 +25,14 @@ namespace Installers
 
             builder.RegisterFactory(container => new SaveLoadService(container.Resolve<IStorageService>()),
                 new[] { typeof(SaveLoadService), typeof(IService) },
+                Lifetime.Singleton, Resolution.Lazy);
+
+            builder.RegisterType(typeof(GameplayEvents), new[] { typeof(IGameplayEvents) },
+                Lifetime.Singleton, Resolution.Lazy);
+
+            builder.RegisterFactory(container => new QuestService(container.Resolve<SaveLoadService>(),
+                    container.Resolve<IGameplayEvents>(), _questCatalog),
+                new[] { typeof(IQuestBoard), typeof(IQuestRewards), typeof(IService) },
                 Lifetime.Singleton, Resolution.Lazy);
 
             builder.RegisterFactory(container => new WalletService(container.Resolve<SaveLoadService>()),

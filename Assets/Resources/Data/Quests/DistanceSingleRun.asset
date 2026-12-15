@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 214707f39df84954bad5c07b690d60a2, type: 3}
+  m_Name: DistanceSingleRun
+  m_EditorClassIdentifier: 
+  _id: distance_single_run
+  _scope: 1
+  _descriptionFormat: Run {0} m in one run
+  _icon: {fileID: 21300000, guid: dc42f488cfc0b5b4782cc049ebdead82, type: 3}
+  _easy:
+    _target: 150
+    _rewardPoints: 10
+  _medium:
+    _target: 400
+    _rewardPoints: 25
+  _hard:
+    _target: 800
+    _rewardPoints: 50

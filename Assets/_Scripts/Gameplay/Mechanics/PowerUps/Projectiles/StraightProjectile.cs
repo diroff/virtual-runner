@@ -10,12 +10,14 @@ using UnityEngine;
 namespace Gameplay.Mechanics.PowerUps.Projectiles
 {
     [RequireComponent(typeof(Rigidbody))]
-    public sealed class StraightProjectile : ProjectileBase
+    public sealed class StraightProjectile : ProjectileBase, IProjectileDestructionSource
     {
         [SerializeField] private Rigidbody _rigidbody;
         [SerializeField] private Zone3DBase _hitZone;
 
         private CancellationTokenSource _cts;
+
+        public event Action<GameObject, GameObject> OnTargetDestroyed;
 
         private void Awake()
         {
@@ -92,8 +94,13 @@ namespace Gameplay.Mechanics.PowerUps.Projectiles
 
                 damageable.Damage(damage, sender);
 
-                if (wasAlive && health != null && health.IsDead && reward != null && score != null)
-                    score.Add(reward.Points);
+                if (wasAlive && health != null && health.IsDead)
+                {
+                    if (reward != null && score != null)
+                        score.Add(reward.Points);
+
+                    OnTargetDestroyed?.Invoke(health.gameObject, sender);
+                }
             }
 
             ReturnToPool();

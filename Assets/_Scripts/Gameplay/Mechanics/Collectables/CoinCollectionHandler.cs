@@ -30,6 +30,7 @@ namespace Gameplay.Mechanics.Collectables
 
         public event Action<Wallet> OnWalletInitialized;
         public event Action<long> OnCoinsCollected;
+        public event Action<Coin> OnCoinCollected;
         public event Action<float> OnMultiplierChanged;
         public event Action<CoinCollector> OnCollectorRegistered;
         public event Action<CoinCollector> OnCollectorUnregistered;
@@ -162,6 +163,7 @@ namespace Gameplay.Mechanics.Collectables
             _collectAudioPlayer?.PlayOneShot();
             _sessionWallet.Add(reward);
             OnCoinsCollected?.Invoke(reward);
+            OnCoinCollected?.Invoke(coin);
         }
     }
 }

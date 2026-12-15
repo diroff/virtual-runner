@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7494a1015c334a20b689fd2abb77ba74, type: 3}
+  m_Name: ScoreTotal
+  m_EditorClassIdentifier: 
+  _id: score_total
+  _scope: 0
+  _descriptionFormat: Earn {0} score
+  _icon: {fileID: 21300000, guid: ae032443c5c224a3599fb8927bccb7ab, type: 3}
+  _easy:
+    _target: 500
+    _rewardPoints: 10
+  _medium:
+    _target: 1500
+    _rewardPoints: 25
+  _hard:
+    _target: 4000
+    _rewardPoints: 50

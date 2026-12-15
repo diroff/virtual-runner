@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aabf62fd96fc4b93b0f62e44546615c4, type: 3}
+  m_Name: QuestCatalog
+  m_EditorClassIdentifier: 
+  _definitions:
+  - {fileID: 11400000, guid: f2446c3e24f14d728802a1d319de3c8f, type: 2}
+  - {fileID: 11400000, guid: 96c5ecb9f5de4aafb891d00ccb4aee49, type: 2}
+  - {fileID: 11400000, guid: ee64b72620ca4bd2949a1b6f8bfc160b, type: 2}
+  - {fileID: 11400000, guid: 838d374af264467da06c2b1c33be34f5, type: 2}
+  - {fileID: 11400000, guid: 85ae86a8c3254900961284ea77ca859a, type: 2}
+  - {fileID: 11400000, guid: ef6b4b246f6a4d92b084641bb84393e4, type: 2}
+  - {fileID: 11400000, guid: fea962ef60c94dcfb22e1dae7d5fc965, type: 2}
+  - {fileID: 11400000, guid: 2058959402cb4c378f59210c24ee28f9, type: 2}
+  - {fileID: 11400000, guid: 1ba205b0be3e47fe8cbb77de778e9eaf, type: 2}
+  - {fileID: 11400000, guid: 63c6cd17b3e6483f9ef58aa496cc4bab, type: 2}

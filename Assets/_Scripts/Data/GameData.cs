@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Data.Quests;
 
 namespace Data
 {
@@ -10,6 +11,7 @@ namespace Data
         public SettingsData Settings = new();
         public PowerUpProgressData PowerUps = new();
         public long WalletBalance;
+        public QuestSaveData Quests = new();
     }
 
     [Serializable]
