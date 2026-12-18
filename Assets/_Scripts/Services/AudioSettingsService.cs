@@ -1,3 +1,4 @@
+using System;
 using Abstractions.Interfaces;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -7,14 +8,20 @@ namespace Services
 {
     public class AudioSettingsService : IService
     {
+        private const string MUSIC_PARAM = "Music";
+        private const string SFX_PARAM = "SFX";
+        private const float SAVE_DELAY = 0.25f;
+
         private readonly AudioMixer _audioMixer;
         private readonly SaveLoadService _saveLoadService;
-
-        private const string MusicParam = "Music";
-        private const string SfxParam = "SFX";
+        private bool _saveRequested;
+        private bool _isSaving;
 
         public float MusicVolume => _saveLoadService.Data.Settings.MusicVolume;
         public float SfxVolume => _saveLoadService.Data.Settings.SfxVolume;
+
+        public event Action<float> OnMusicVolumeChanged;
+        public event Action<float> OnSfxVolumeChanged;
 
         public AudioSettingsService(AudioMixer audioMixer, SaveLoadService saveLoadService)
         {
@@ -25,30 +32,73 @@ namespace Services
         public async UniTask Initialize()
         {
             await UniTask.WaitForEndOfFrame();
-
-            ApplySavedSettings();
-
-            await UniTask.WaitForEndOfFrame();
+            var settings = _saveLoadService.Data.Settings;
+            settings.MusicVolume = Mathf.Clamp01(settings.MusicVolume);
+            settings.SfxVolume = Mathf.Clamp01(settings.SfxVolume);
+            ApplyVolume(MUSIC_PARAM, MusicVolume);
+            ApplyVolume(SFX_PARAM, SfxVolume);
         }
 
         public void SetMusicVolume(float volume)
         {
+            volume = Mathf.Clamp01(volume);
+            if (Mathf.Approximately(MusicVolume, volume))
+                return;
+
             _saveLoadService.Data.Settings.MusicVolume = volume;
-            ApplyVolume(MusicParam, volume);
-            _saveLoadService.SaveAsync().Forget();
+            ApplyVolume(MUSIC_PARAM, volume);
+            OnMusicVolumeChanged?.Invoke(volume);
+            RequestSave();
         }
 
         public async UniTask SetSfxVolume(float volume)
         {
-            _saveLoadService.Data.Settings.SfxVolume = volume;
-            ApplyVolume(SfxParam, volume);
-            await _saveLoadService.SaveAsync();
+            if (ApplySfxVolume(volume))
+                await _saveLoadService.SaveAsync();
         }
 
-        private void ApplySavedSettings()
+        public void SetSfxVolumeDeferred(float volume)
         {
-            ApplyVolume(MusicParam, _saveLoadService.Data.Settings.MusicVolume);
-            ApplyVolume(SfxParam, _saveLoadService.Data.Settings.SfxVolume);
+            if (ApplySfxVolume(volume))
+                RequestSave();
+        }
+
+        private bool ApplySfxVolume(float volume)
+        {
+            volume = Mathf.Clamp01(volume);
+            if (Mathf.Approximately(SfxVolume, volume))
+                return false;
+
+            _saveLoadService.Data.Settings.SfxVolume = volume;
+            ApplyVolume(SFX_PARAM, volume);
+            OnSfxVolumeChanged?.Invoke(volume);
+            return true;
+        }
+
+        private void RequestSave()
+        {
+            _saveRequested = true;
+            if (!_isSaving)
+                SaveChangesAsync().Forget();
+        }
+
+        private async UniTask SaveChangesAsync()
+        {
+            _isSaving = true;
+            try
+            {
+                while (_saveRequested)
+                {
+                    _saveRequested = false;
+                    await UniTask.Delay(TimeSpan.FromSeconds(SAVE_DELAY), ignoreTimeScale: true);
+                    if (!_saveRequested)
+                        await _saveLoadService.TrySaveAsync();
+                }
+            }
+            finally
+            {
+                _isSaving = false;
+            }
         }
 
         private void ApplyVolume(string parameterName, float linearVolume)

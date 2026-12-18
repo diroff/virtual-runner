@@ -89,10 +89,16 @@ namespace Gameplay.Components.Audio
 
             Play(clip);
 
-            if (!_source.isPlaying)
-                return;
+            await UniTask.WaitWhile(() => _source != null &&
+                (_source.isPlaying || (AudioListener.pause && !_source.ignoreListenerPause)),
+                cancellationToken: cancellationToken);
+        }
 
-            await UniTask.WaitWhile(() => _source != null && _source.isPlaying,cancellationToken: cancellationToken);
+        public void SetIgnoreListenerPause(bool value)
+        {
+            if (_source == null)
+                _source = GetComponent<AudioSource>();
+            _source.ignoreListenerPause = value;
         }
 
         public void Stop()

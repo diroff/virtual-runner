@@ -68,6 +68,11 @@ namespace Installers
                 new[] { typeof(AudioMusicService), typeof(IService) },
                 Lifetime.Singleton, Resolution.Lazy);
 
+            builder.RegisterFactory(container => new AudioSettingsService(_mixerGroup.audioMixer,
+                    container.Resolve<SaveLoadService>()),
+                new[] { typeof(AudioSettingsService), typeof(IService) },
+                Lifetime.Singleton, Resolution.Lazy);
+
             var audioEffectsService = Instantiate(_audioEffectsServicePrefab);
             builder.RegisterValue(audioEffectsService, new[] {typeof(AudioEffectsService), typeof(IService) });
 

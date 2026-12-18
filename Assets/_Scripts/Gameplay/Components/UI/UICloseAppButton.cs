@@ -9,11 +9,13 @@ namespace Gameplay.Mechanics.UI
     public class UICloseAppButton : UIButtonBase
     {
         [Inject] private SceneManagerService _sceneLoader;
+        [Inject] private SaveLoadService _saveLoadService;
 
         protected override async UniTask OnClickAsync(CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            await UniTask.CompletedTask;
+            await _saveLoadService.TrySaveAsync();
+            cancellationToken.ThrowIfCancellationRequested();
             _sceneLoader.QuitGame();
         }
     }

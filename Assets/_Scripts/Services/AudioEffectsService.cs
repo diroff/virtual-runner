@@ -15,6 +15,9 @@ namespace Services
         public UniTask Initialize()
         {
             _audioSource = GetComponent<AudioSource>();
+            _audioSource.ignoreListenerPause = true;
+            _uiConfirmPlayer?.SetIgnoreListenerPause(true);
+            _uiCancelPlayer?.SetIgnoreListenerPause(true);
 
             DontDestroyOnLoad(gameObject);
             return UniTask.CompletedTask;
