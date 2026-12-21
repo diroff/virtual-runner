@@ -66,7 +66,7 @@ namespace Abstractions.Components.Interaction
 
         private void Interact(GameObject interactor, GameObject origin)
         {
-            if (!CanInteract(interactor))
+            if (Time.timeScale <= 0f || !CanInteract(interactor))
                 return;
 
             HandleInteraction(interactor, origin);

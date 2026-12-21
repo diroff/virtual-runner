@@ -97,7 +97,7 @@ namespace Gameplay.Mechanics.PowerUps.Effects
 
         private void StartBeam()
         {
-            if (_beamActive || _context == null || _lifetime == null || !_lifetime.IsRunning)
+            if (Time.timeScale <= 0f || _beamActive || _context == null || _lifetime == null || !_lifetime.IsRunning)
                 return;
 
             if (_areaVisual != null && !_areaVisual.StartVisual(_targeting, _beamOrigin))
@@ -138,6 +138,12 @@ namespace Gameplay.Mechanics.PowerUps.Effects
             {
                 while (!token.IsCancellationRequested)
                 {
+                    if (Time.timeScale <= 0f)
+                    {
+                        await UniTask.WaitUntil(() => Time.timeScale > 0f, cancellationToken: token);
+                        continue;
+                    }
+
                     _areaVisual?.UpdateVisual(_beamOrigin);
                     _targeting.FindTargets(_beamOrigin, _found);
                     foreach (MagnetAttractable attractable in _found)

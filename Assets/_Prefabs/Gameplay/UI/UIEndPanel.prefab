@@ -5460,6 +5460,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8783432568337565861, guid: 6dde64e86dfb6f346b0388cebad94bbb, type: 3}
+      propertyPath: _button
+      value: 
+      objectReference: {fileID: 9061337622897436000}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5532,7 +5536,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 330675548391139433, guid: 14ecf755053121645b423bb519879b48, type: 3}
       propertyPath: m_Name
-      value: UIEndPanel Variant
+      value: UIEndPanel
       objectReference: {fileID: 0}
     - target: {fileID: 330675548391139433, guid: 14ecf755053121645b423bb519879b48, type: 3}
       propertyPath: m_IsActive
@@ -6054,6 +6058,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8783432568337565861, guid: 6dde64e86dfb6f346b0388cebad94bbb, type: 3}
+      propertyPath: _button
+      value: 
+      objectReference: {fileID: 418536263336741540}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

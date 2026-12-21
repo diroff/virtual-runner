@@ -62,7 +62,7 @@ namespace Gameplay.Mechanics.PowerUps.Weapons
 
         private void HandleFire(InputAction.CallbackContext input)
         {
-            if (!IsShootingEnabled || _ammunition == null || !_ammunition.IsRunning ||
+            if (Time.timeScale <= 0f || !IsShootingEnabled || _ammunition == null || !_ammunition.IsRunning ||
                 _ammunition.Charges == 0 || Time.time < _nextShotAt)
                 return;
 

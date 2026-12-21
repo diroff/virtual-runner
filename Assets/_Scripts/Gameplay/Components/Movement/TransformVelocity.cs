@@ -116,17 +116,21 @@ namespace Gameplay.Components.Movement
             if (!IsTracking)
                 return;
 
-            UpdateVelocity();
+            float deltaTime = Time.deltaTime;
+            if (deltaTime <= 0f)
+            {
+                _previousPosition = GetPosition();
+                Velocity = Vector3.zero;
+                Speed = 0f;
+                return;
+            }
+
+            UpdateVelocity(deltaTime);
             PublishVelocity();
         }
 
-        private void UpdateVelocity()
+        private void UpdateVelocity(float deltaTime)
         {
-            float deltaTime = Time.deltaTime;
-
-            if (deltaTime <= 0f)
-                return;
-
             Vector3 currentPosition = GetPosition();
             Velocity = (currentPosition - _previousPosition) / deltaTime;
             Speed = Velocity.magnitude;

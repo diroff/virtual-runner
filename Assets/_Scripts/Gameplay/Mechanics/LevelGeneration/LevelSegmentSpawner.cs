@@ -278,7 +278,7 @@ namespace Gameplay.Mechanics.LevelGeneration
 
         private void Update()
         {
-            if (!_isRunning)
+            if (!_isRunning || Time.timeScale <= 0f)
                 return;
 
             if (_distanceTracker == null || _poolService == null)

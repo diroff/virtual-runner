@@ -24,6 +24,7 @@ namespace Abstractions.UI
         private bool _isDestroyed;
 
         public RectTransform Root => _root;
+        public UIPanelNavigator Navigator => _navigator;
         public CanvasGroup CanvasGroup => _canvasGroup;
         public virtual UIPanelNavigationType NavigationType => UIPanelNavigationType.Window;
         public bool IsOpen => _isOpen;
