@@ -58,6 +58,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Installers.ProjectInstaller
   _menuSceneName: MainMenu
+  _loadingScreenPrefab: {fileID: 822796120779074337, guid: 295beb63ae44d734284132acf38dbed1, type: 3}
   _mixerGroup: {fileID: 8736235034804880799, guid: 1b6a3b93e99473846b8d59ec4d58ceb5, type: 2}
   _audioEffectsServicePrefab: {fileID: 4529658910730989036, guid: 021a51ab92defd64fa6a646aad8eb7ff, type: 3}
   _questCatalog: {fileID: 11400000, guid: 9e36b44cfef040fa90457720101d0fae, type: 2}

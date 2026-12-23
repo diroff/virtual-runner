@@ -1,4 +1,5 @@
 using Abstractions.Components.Movement;
+using Abstractions.Interfaces;
 using Gameplay.Components.Movement;
 using Gameplay.Mechanics.Collectables;
 using Gameplay.Mechanics.Creatures;
@@ -44,7 +45,7 @@ namespace Installers
             containerBuilder.RegisterValue(_poolService);
             containerBuilder.RegisterValue(_levelSpawner);
             if (_levelPreloader != null)
-                containerBuilder.RegisterValue(_levelPreloader);
+                containerBuilder.RegisterValue(_levelPreloader, new[] { typeof(LevelPreloader), typeof(ISceneInitializer) });
             containerBuilder.RegisterValue(_coinCollectionHandler);
             containerBuilder.RegisterValue(_distanceScoreTracker);
             containerBuilder.RegisterValue(_player);

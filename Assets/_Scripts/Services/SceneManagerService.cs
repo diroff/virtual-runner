@@ -1,8 +1,10 @@
-
 using System;
+using System.Collections.Generic;
+using System.Threading;
 using Abstractions.Interfaces;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 namespace Services
@@ -11,12 +13,17 @@ namespace Services
     {
         private readonly string _menuSceneName;
         private readonly ILoadingScreenService _loadingScreenService;
-        private bool _isLoading;
+        private readonly Func<Scene, IEnumerable<ISceneInitializer>> _getInitializers;
+        private UniTaskCompletionSource _transition;
 
-        public SceneManagerService(string menuSceneName, ILoadingScreenService loadingScreenService)
+        public bool IsLoading => _transition != null;
+
+        public SceneManagerService(string menuSceneName, ILoadingScreenService loadingScreenService,
+            Func<Scene, IEnumerable<ISceneInitializer>> getInitializers)
         {
             _menuSceneName = menuSceneName;
             _loadingScreenService = loadingScreenService;
+            _getInitializers = getInitializers;
         }
 
         public UniTask Initialize()
@@ -24,78 +31,57 @@ namespace Services
             return UniTask.CompletedTask;
         }
 
+        public UniTask WaitForRevealAsync(CancellationToken cancellationToken)
+        {
+            return _transition == null
+                ? UniTask.CompletedTask
+                : _transition.Task.AttachExternalCancellation(cancellationToken);
+        }
+
         public void LoadScene(string name)
         {
-            SceneManager.LoadScene(name);
+            LoadSceneAsync(name).Forget();
         }
 
         public void LoadScene(int index)
         {
-            SceneManager.LoadScene(index);
+            LoadSceneAsync(index).Forget();
         }
 
-        public async UniTask LoadSceneAsync(string name, float fadeDuration = 1f)
+        public UniTask LoadSceneAsync(string name)
         {
-            await LoadSceneInternalAsync(() => SceneManager.LoadSceneAsync(name), fadeDuration);
+            if (!Application.CanStreamedLevelBeLoaded(name))
+                return UniTask.FromException(new ArgumentException($"Scene '{name}' is unavailable.", nameof(name)));
+
+            return LoadSceneInternalAsync(() => SceneManager.LoadSceneAsync(name));
         }
 
-        public async UniTask LoadSceneAsync(int index, float fadeDuration = 1f)
+        public UniTask LoadSceneAsync(int index)
         {
-            await LoadSceneInternalAsync(() => SceneManager.LoadSceneAsync(index), fadeDuration);
-        }
+            if (!Application.CanStreamedLevelBeLoaded(index))
+                return UniTask.FromException(new ArgumentOutOfRangeException(nameof(index), index, "Scene is unavailable."));
 
-        private async UniTask LoadSceneInternalAsync(Func<AsyncOperation> loadAction, float fadeDuration)
-        {
-            if (_isLoading)
-                return;
-
-            _isLoading = true;
-
-            try
-            {
-                await _loadingScreenService.ShowAsync(fadeDuration);
-
-                var loadOperation = loadAction();
-                loadOperation.allowSceneActivation = true;
-
-                while (!loadOperation.isDone)
-                {
-                    await UniTask.Yield();
-                }
-
-                await UniTask.Yield(PlayerLoopTiming.Update);
-
-                await _loadingScreenService.HideAsync(fadeDuration);
-            }
-            finally
-            {
-                _isLoading = false;
-            }
+            return LoadSceneInternalAsync(() => SceneManager.LoadSceneAsync(index));
         }
 
         public void LoadMenuScene()
         {
-            LoadScene(_menuSceneName);
+            LoadMenuSceneAsync().Forget();
         }
 
-        public async UniTask LoadMenuSceneAsync(float fadeDuration = 1f)
+        public UniTask LoadMenuSceneAsync()
         {
-            await LoadSceneAsync(_menuSceneName, fadeDuration);
+            return LoadSceneAsync(_menuSceneName);
         }
 
         public void ReloadScene()
         {
-            LoadScene(GetActiveScene());
+            ReloadSceneAsync().Forget();
         }
 
-        public async UniTask ReloadSceneAsync(float fadeDuration = 1f)
+        public UniTask ReloadSceneAsync()
         {
-            await LoadSceneAsync(GetActiveScene(), fadeDuration);
-        }
-
-        private int GetActiveScene()
-        {
-            return SceneManager.GetActiveScene().buildIndex;
+            return LoadSceneAsync(SceneManager.GetActiveScene().buildIndex);
         }
 
         public void QuitGame()
@@ -105,6 +91,66 @@ namespace Services
 #else
             Application.Quit();
 #endif
+        }
+
+        private async UniTask LoadSceneInternalAsync(Func<AsyncOperation> loadAction)
+        {
+            if (IsLoading)
+                return;
+
+            _transition = new UniTaskCompletionSource();
+            var eventSystem = EventSystem.current;
+            try
+            {
+                if (eventSystem)
+                    eventSystem.enabled = false;
+
+                // The transition outlives the initiating scene and its UI.
+                await TransitionAsync(loadAction, Application.exitCancellationToken);
+                _transition.TrySetResult();
+            }
+            finally
+            {
+                _transition.TrySetCanceled();
+                _transition = null;
+                if (eventSystem)
+                    eventSystem.enabled = true;
+            }
+        }
+
+        private async UniTask TransitionAsync(Func<AsyncOperation> loadAction, CancellationToken cancellationToken)
+        {
+            await _loadingScreenService.ShowAsync(cancellationToken);
+            await UniTask.NextFrame(cancellationToken);
+            try
+            {
+                await LoadAndPrepareAsync(loadAction, cancellationToken);
+            }
+            catch (Exception exception) when (exception is not OperationCanceledException &&
+                                               SceneManager.GetActiveScene().name != _menuSceneName)
+            {
+                // Keep the failed level covered until the menu is ready.
+                cancellationToken.ThrowIfCancellationRequested();
+                await LoadAndPrepareAsync(() => SceneManager.LoadSceneAsync(_menuSceneName), cancellationToken);
+                await _loadingScreenService.HideAsync(cancellationToken);
+                throw;
+            }
+
+            await _loadingScreenService.HideAsync(cancellationToken);
+        }
+
+        private async UniTask LoadAndPrepareAsync(Func<AsyncOperation> loadAction, CancellationToken cancellationToken)
+        {
+            var operation = loadAction() ?? throw new InvalidOperationException("Unity could not load the scene.");
+            await operation.ToUniTask(cancellationToken: cancellationToken);
+            await UniTask.NextFrame(cancellationToken);
+
+            var scene = SceneManager.GetActiveScene();
+            foreach (var initializer in _getInitializers(scene))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                await initializer.InitializeSceneAsync(cancellationToken);
+            }
         }
     }
 }

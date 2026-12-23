@@ -8,6 +8,7 @@ using Gameplay.Mechanics.PowerUps;
 using Gameplay.Mechanics.Scoring;
 using Gameplay.Models;
 using Reflex.Attributes;
+using Services;
 using System.Threading;
 using UnityEngine;
 
@@ -17,6 +18,7 @@ namespace Gameplay.Mechanics.Lifecycle
     {
         [Inject] protected Player Player;
         [Inject] private LevelSegmentSpawner _levelSpawner;
+        [Inject] private SceneManagerService _sceneManager;
         [Inject] private CoinCollectionHandler _coinCollectionHandler;
         [Inject] private DistanceScoreTracker _distanceScoreTracker;
 
@@ -44,6 +46,7 @@ namespace Gameplay.Mechanics.Lifecycle
 
         protected override async UniTask OnStartProcessAsync(CancellationToken cancellationToken)
         {
+            await _sceneManager.WaitForRevealAsync(cancellationToken);
             _powerUpHandler.StartHandling();
             Player.EnableInteractors();
 

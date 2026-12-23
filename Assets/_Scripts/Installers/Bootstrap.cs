@@ -20,6 +20,7 @@ namespace Installers
 
         private async UniTask InitializeAsync(Container container, CancellationToken cancellationToken)
         {
+            await container.Resolve<ILoadingScreenService>().Initialize();
             var saveLoadService = container.Resolve<SaveLoadService>();
             await saveLoadService.Initialize();
 
@@ -35,7 +36,7 @@ namespace Installers
             if (container.Resolve<IPlayerCalibrationService>().HasCalibration)
                 await sceneManager.LoadMenuSceneAsync();
             else
-                sceneManager.LoadScene(_calibrationSceneName);
+                await sceneManager.LoadSceneAsync(_calibrationSceneName);
         }
     }
 }

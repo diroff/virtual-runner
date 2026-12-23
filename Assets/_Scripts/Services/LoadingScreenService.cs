@@ -1,97 +1,92 @@
+using System;
 using System.Threading;
 using Abstractions.Interfaces;
 using Cysharp.Threading.Tasks;
-using DG.Tweening;
-using Reflex.Attributes;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Services
 {
-    public class LoadingScreenService : ILoadingScreenService
+    [RequireComponent(typeof(MeshRenderer), typeof(MeshFilter))]
+    public sealed class LoadingScreenService : MonoBehaviour, ILoadingScreenService
     {
-        private readonly Material _tvNoiseMaterial;
-        private readonly Vector2 _defaultNoiseRange;
-        private readonly float _defaultNoiseSpeed;
+        private static readonly int CoverageProperty = Shader.PropertyToID("_Coverage");
 
-        [Inject] private AudioEffectsService _audioEffectsService;
+        [SerializeField, Min(0f)] private float _fadeIn = 0.55f;
+        [SerializeField, Min(0f)] private float _fadeOut = 0.8f;
 
-        private CancellationTokenSource _ambientNoiseCancellationTokenSource;
-        private static readonly int IntensityProperty = Shader.PropertyToID("_Intensity");
+        private MeshRenderer _sphere;
+        private MaterialPropertyBlock _properties;
+        private float _coverage;
 
-        public LoadingScreenService(Material tvNoiseMaterial, Vector2 defaultNoiseRange, float defaultNoiseSpeed = 2f)
+        private void Awake()
         {
-            _tvNoiseMaterial = tvNoiseMaterial;
-            _defaultNoiseRange = defaultNoiseRange;
-            _defaultNoiseSpeed = defaultNoiseSpeed;
+            _sphere = GetComponent<MeshRenderer>();
+            if (!_sphere.sharedMaterial || !_sphere.sharedMaterial.HasProperty(CoverageProperty))
+                throw new InvalidOperationException($"{name} requires a sphere material with _Coverage.");
 
-            if (_tvNoiseMaterial != null)
-            {
-                _tvNoiseMaterial.SetFloat(IntensityProperty, 0f);
-            }
+            _properties = new MaterialPropertyBlock();
+            DontDestroyOnLoad(gameObject);
+            SetCoverage(0f);
+        }
+
+        private void OnEnable()
+        {
+            RenderPipelineManager.beginCameraRendering += HandleCameraRendering;
+        }
+
+        private void OnDisable()
+        {
+            RenderPipelineManager.beginCameraRendering -= HandleCameraRendering;
         }
 
         public UniTask Initialize()
         {
-            StartAmbientNoiseFluctuation(_defaultNoiseRange, _defaultNoiseSpeed);
+            SetCoverage(1f);
             return UniTask.CompletedTask;
         }
 
-        public async UniTask ShowAsync(float duration = 0.5F)
+        public UniTask ShowAsync(CancellationToken cancellationToken)
         {
-            StopAmbientNoiseFluctuation();
-
-            if (_tvNoiseMaterial != null)
-            {
-                await _tvNoiseMaterial.DOFloat(1f, IntensityProperty, duration)
-                    .SetUpdate(true)
-                    .ToUniTask();
-            }
+            return FadeAsync(1f, _fadeIn, cancellationToken);
         }
 
-        public async UniTask HideAsync(float duration = 0.5F)
+        public UniTask HideAsync(CancellationToken cancellationToken)
         {
-            if (_tvNoiseMaterial != null)
-            {
-                await _tvNoiseMaterial.DOFloat(0f, IntensityProperty, duration)
-                    .SetUpdate(true)
-                    .ToUniTask();
-
-                StartAmbientNoiseFluctuation(_defaultNoiseRange, _defaultNoiseSpeed);
-            }
+            return FadeAsync(0f, _fadeOut, cancellationToken);
         }
 
-        public void StartAmbientNoiseFluctuation(Vector2 intensityRange, float speed)
+        private async UniTask FadeAsync(float target, float duration, CancellationToken cancellationToken)
         {
-            StopAmbientNoiseFluctuation();
-            _ambientNoiseCancellationTokenSource = new CancellationTokenSource();
-            FluctuationLoopAsync(intensityRange, speed, _ambientNoiseCancellationTokenSource.Token).Forget();
+            cancellationToken.ThrowIfCancellationRequested();
+            if (_coverage == target)
+                return;
+
+            var start = _coverage;
+            var elapsed = 0f;
+            while (elapsed < duration && float.IsFinite(duration))
+            {
+                await UniTask.NextFrame(cancellationToken);
+                elapsed += Time.unscaledDeltaTime;
+                SetCoverage(Mathf.SmoothStep(start, target, elapsed / duration));
+            }
+
+            SetCoverage(target);
         }
 
-        public void StopAmbientNoiseFluctuation()
+        private void SetCoverage(float coverage)
         {
-            if (_ambientNoiseCancellationTokenSource != null)
-            {
-                _ambientNoiseCancellationTokenSource.Cancel();
-                _ambientNoiseCancellationTokenSource.Dispose();
-                _ambientNoiseCancellationTokenSource = null;
-            }
+            _coverage = coverage;
+            _sphere.enabled = coverage > 0f;
+            _properties.SetFloat(CoverageProperty, coverage);
+            _sphere.SetPropertyBlock(_properties);
         }
 
-        private async UniTaskVoid FluctuationLoopAsync(Vector2 range, float speed, CancellationToken token)
+        private void HandleCameraRendering(ScriptableRenderContext context, Camera camera)
         {
-            if (_tvNoiseMaterial == null) return;
-            float seed = UnityEngine.Random.Range(0f, 100f);
-
-            while (!token.IsCancellationRequested)
-            {
-                float t = Time.unscaledTime * speed + seed;
-                float perlinValue = Mathf.PerlinNoise(t, 0f);
-                float currentIntensity = Mathf.Lerp(range.x, range.y, perlinValue);
-
-                _tvNoiseMaterial.SetFloat(IntensityProperty, currentIntensity);
-
-                await UniTask.Yield(PlayerLoopTiming.Update, token);
-            }
+            // Keep the bounds inside the frustum. The shader centers the mesh per eye.
+            if (_sphere.enabled && camera.cameraType == CameraType.Game)
+                transform.position = camera.transform.position;
         }
     }
 }

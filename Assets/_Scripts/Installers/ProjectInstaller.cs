@@ -3,6 +3,7 @@ using Gameplay.Models;
 using Data.Quests;
 using Reflex.Core;
 using Reflex.Enums;
+using Reflex.Extensions;
 using Services;
 using Services.Haptics;
 using UnityEngine;
@@ -19,6 +20,7 @@ namespace Installers
     public class ProjectInstaller : MonoBehaviour, IInstaller
     {
         [SerializeField] private string _menuSceneName;
+        [SerializeField] private LoadingScreenService _loadingScreenPrefab;
         [SerializeField] private AudioMixerGroup _mixerGroup;
         [SerializeField] private AudioEffectsService _audioEffectsServicePrefab;
         [SerializeField] private QuestCatalog _questCatalog;
@@ -60,9 +62,10 @@ namespace Installers
                 new[] { typeof(PowerUpProgression) },
                 Lifetime.Singleton, Resolution.Lazy);
 
-            builder.RegisterType(typeof(LoadingScreenStubService), 
-                new[] { typeof(ILoadingScreenService), typeof(IService) }, 
-                Lifetime.Singleton, Resolution.Lazy);
+            if (!_loadingScreenPrefab)
+                throw new MissingReferenceException($"{name}: assign {nameof(_loadingScreenPrefab)}.");
+
+            builder.RegisterValue(Instantiate(_loadingScreenPrefab), new[] { typeof(ILoadingScreenService) });
 
             builder.RegisterFactory(container => new AudioMusicService(_mixerGroup),
                 new[] { typeof(AudioMusicService), typeof(IService) },
@@ -76,7 +79,8 @@ namespace Installers
             var audioEffectsService = Instantiate(_audioEffectsServicePrefab);
             builder.RegisterValue(audioEffectsService, new[] {typeof(AudioEffectsService), typeof(IService) });
 
-            builder.RegisterFactory(container => new SceneManagerService(_menuSceneName,container.Resolve<ILoadingScreenService>()),
+            builder.RegisterFactory(container => new SceneManagerService(_menuSceneName,
+                    container.Resolve<ILoadingScreenService>(), scene => scene.GetSceneContainer().All<ISceneInitializer>()),
                 new[] { typeof(SceneManagerService), typeof(IService) },
                 Lifetime.Singleton, Resolution.Lazy);
 
