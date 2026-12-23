@@ -113,6 +113,8 @@ Transform:
   m_Children:
   - {fileID: 633743255313946903}
   - {fileID: 5352253776468096338}
+  - {fileID: 4307607736807378155}
+  - {fileID: 4307607736807378153}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7242963150958277543
@@ -5324,6 +5326,74 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 479640, guid: 400c967e5d1329c4c9dd5bc47e49d545, type: 3}
   m_PrefabInstance: {fileID: 5204324916240885807}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5236110030970180080
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1496762983526248623}
+    m_Modifications:
+    - target: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 16.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8802412291537062819, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_Name
+      value: PlayerBoundaryLeft
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+--- !u!4 &4307607736807378155 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+  m_PrefabInstance: {fileID: 5236110030970180080}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5236110030970180082
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1496762983526248623}
+    m_Modifications:
+    - target: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 16.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8802412291537062819, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_Name
+      value: PlayerBoundaryRight
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+--- !u!4 &4307607736807378153 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+  m_PrefabInstance: {fileID: 5236110030970180082}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5244840068527838690
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7322,10 +7392,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4377488784184821886}
     m_Modifications:
-    - target: {fileID: 191564, guid: 85ac88d7c46e0ea4583870a98cc13580, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 130278, guid: 94469aeaca2d49442af381840b70bb6c, type: 3}
       propertyPath: m_Name
       value: SM_Veh_Car_Van_01 (1)
@@ -7394,6 +7460,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 97942cb5527e6f24eb8b8f5c86f8744d, type: 2}
+    - target: {fileID: 191564, guid: 85ac88d7c46e0ea4583870a98cc13580, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 64583076319660614, guid: 94469aeaca2d49442af381840b70bb6c, type: 3}
     - {fileID: 135335051287986910, guid: 94469aeaca2d49442af381840b70bb6c, type: 3}

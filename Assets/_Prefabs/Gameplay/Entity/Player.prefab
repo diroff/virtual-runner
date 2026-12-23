@@ -16962,6 +16962,9 @@ PrefabInstance:
       addedObject: {fileID: 172461131033347491}
     - targetCorrespondingSourceObject: {fileID: 8806329115733545877, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 6228359232304002753}
+    - targetCorrespondingSourceObject: {fileID: 8806329115733545877, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 6512236035818199626}
     - targetCorrespondingSourceObject: {fileID: 8806329115733545877, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       insertIndex: -1
@@ -18373,3 +18376,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 114e8c059dab47c2ac6f0363daffaa41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Common.Components.UI.UIPanel
+--- !u!114 &6228359232304002753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 270519200205191927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d962a6ea35754a99b773b365d80ce307, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Components.XR.XRPlayerBoundary
+  _head: {fileID: 1447473340435096488}
+  _controller: {fileID: 4785459082176657472}
+  _boundaryMask:
+    serializedVersion: 2
+    m_Bits: 64

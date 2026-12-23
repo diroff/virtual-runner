@@ -426,6 +426,8 @@ Transform:
   m_Children:
   - {fileID: 3459437819775695010}
   - {fileID: 5555137244096742007}
+  - {fileID: 5236110030970180081}
+  - {fileID: 5236110030970180083}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3846775970005291678
@@ -14102,4 +14104,72 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 485062, guid: 260ea4bf1ba71314c9c3833b491586bc, type: 3}
   m_PrefabInstance: {fileID: 9188998213933877720}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5236110030970180080
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6789904526493703511}
+    m_Modifications:
+    - target: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 16.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8802412291537062819, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_Name
+      value: PlayerBoundaryLeft
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+--- !u!4 &5236110030970180081 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+  m_PrefabInstance: {fileID: 5236110030970180080}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5236110030970180082
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6789904526493703511}
+    m_Modifications:
+    - target: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 16.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8802412291537062819, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+      propertyPath: m_Name
+      value: PlayerBoundaryRight
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+--- !u!4 &5236110030970180083 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8317537446236953883, guid: f0d2e4b8f80a790419b37d60dd08d766, type: 3}
+  m_PrefabInstance: {fileID: 5236110030970180082}
   m_PrefabAsset: {fileID: 0}
