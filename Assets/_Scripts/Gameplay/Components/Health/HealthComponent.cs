@@ -7,6 +7,7 @@ namespace Gameplay.Components.Health
     public class HealthComponent : MonoBehaviour, IDamageable
     {
         [SerializeField] private float _baseHealth;
+        [SerializeField] private bool _infiniteHealth;
 
         public float CurrentHealth { get; protected set; }
         public float MaxHealth { get; protected set; }
@@ -48,6 +49,12 @@ namespace Gameplay.Components.Health
                 if (protection is Behaviour behaviour && behaviour.isActiveAndEnabled &&
                     protection.TryPreventDamage(value, sender))
                     return;
+
+            if (_infiniteHealth)
+            {
+                OnDamage?.Invoke(sender);
+                return;
+            }
 
             CurrentHealth = Mathf.Clamp(CurrentHealth - value, 0, MaxHealth);
 

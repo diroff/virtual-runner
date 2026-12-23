@@ -25,6 +25,7 @@ namespace Data
     {
         public float MusicVolume = 1f;
         public float SfxVolume = 1f;
+        public int? TimeAttackMinutes;
     }
 }
 namespace Data

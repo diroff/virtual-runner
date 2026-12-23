@@ -22,6 +22,11 @@ namespace Abstractions.Mechanics.Lifecycle
                 ExecuteStart();
         }
 
+        public void UseManualStart()
+        {
+            _autoStartOnAwake = false;
+        }
+
         public void ExecuteStart()
         {
             ExecuteStartAsync(this.GetCancellationTokenOnDestroy()).Forget();

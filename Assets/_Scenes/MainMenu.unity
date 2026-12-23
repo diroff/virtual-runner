@@ -2491,7 +2491,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4579520964101130876, guid: 555312e218979384094c626a8ed5d666, type: 3}
       propertyPath: m_Interactable
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7216375374465823225, guid: 555312e218979384094c626a8ed5d666, type: 3}
       propertyPath: _button
@@ -2566,7 +2566,7 @@ MonoBehaviour:
   _onClick:
     m_PersistentCalls:
       m_Calls: []
-  _sceneName: GameplayClassic
+  _sceneName: GameplayTimeAttack
 --- !u!1 &226369730
 GameObject:
   m_ObjectHideFlags: 0
@@ -19387,6 +19387,10 @@ PrefabInstance:
       propertyPath: _movementSpeed
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 3929381122687928769, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
+      propertyPath: Health
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 4158588362302100797, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
       propertyPath: m_SizeDelta.y
       value: -12.437
@@ -19431,6 +19435,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -1.41
       objectReference: {fileID: 0}
+    - target: {fileID: 7816130723921603516, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
+      propertyPath: _lifetime
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 8712481977717371982, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
       propertyPath: m_SizeDelta.y
       value: -12.599
@@ -19469,6 +19477,10 @@ PrefabInstance:
     - {fileID: 4571715147153579078, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
     - {fileID: 8662114684747182049, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
     - {fileID: 9085023675951504171, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
+    - {fileID: 2321754528297919219, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
+    - {fileID: 929058453773388284, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
+    - {fileID: 3232346749931605978, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
+    - {fileID: 7049553380347913515, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 270519200205191927, guid: c932c5e001acc9d4fa2124f1e3195c20, type: 3}

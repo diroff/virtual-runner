@@ -27,6 +27,8 @@ namespace Gameplay.Mechanics.Lifecycle
         private Score _score;
         private Wallet _wallet;
 
+        protected bool IsRunStarted => _levelSpawner.IsRunning && _movement.IsMoving;
+
         protected override void OnBeforeStart()
         {
             base.OnBeforeStart();

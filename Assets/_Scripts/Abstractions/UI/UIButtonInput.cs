@@ -8,13 +8,14 @@ namespace Abstractions.UI
 {
     [DisallowMultipleComponent]
     public sealed class UIButtonInput : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
-        IPointerDownHandler, IPointerUpHandler, ISelectHandler, IDeselectHandler
+        IPointerDownHandler, IPointerUpHandler, IPointerClickHandler, ISelectHandler, IDeselectHandler
     {
         private readonly HashSet<int> _hoveredPointers = new();
         private readonly HashSet<int> _pressedPointers = new();
         private Button _button;
 
         public event Action OnStateChanged;
+        public event Action OnPointerClicked;
         public event Action<PointerEventData> OnPointerEntered;
         public bool IsHovered => _hoveredPointers.Count > 0;
         public bool IsPressed => _pressedPointers.Overlaps(_hoveredPointers);
@@ -78,6 +79,18 @@ namespace Abstractions.UI
 
             _pressedPointers.Remove(eventData.pointerId);
             OnStateChanged?.Invoke();
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (OnPointerClicked == null || eventData.button != PointerEventData.InputButton.Left || eventData.dragging)
+                return;
+
+            var pressed = eventData.pointerPressRaycast.gameObject;
+            var released = eventData.pointerCurrentRaycast.gameObject;
+            if (pressed != null && released != null &&
+                pressed.transform.IsChildOf(transform) && released.transform.IsChildOf(transform))
+                OnPointerClicked?.Invoke();
         }
 
         public void OnSelect(BaseEventData eventData)

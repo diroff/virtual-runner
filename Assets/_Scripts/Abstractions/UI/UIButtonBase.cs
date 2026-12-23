@@ -13,6 +13,7 @@ namespace Abstractions.UI
     public abstract class UIButtonBase : MonoBehaviour
     {
         [SerializeField] private Button _button;
+        [SerializeField] private bool _pointerClickOnly;
         [SerializeField] private UnityEvent _onClick = new();
 
         protected Button Button { get; private set; }
@@ -77,7 +78,11 @@ namespace Abstractions.UI
 
             _input.OnStateChanged += RefreshState;
             _input.OnPointerEntered += HandlePointerEntered;
-            Button.onClick.AddListener(InvokeClick);
+            if (_pointerClickOnly)
+                _input.OnPointerClicked += InvokeClick;
+            else
+                Button.onClick.AddListener(InvokeClick);
+
             RefreshState();
         }
 
@@ -99,6 +104,7 @@ namespace Abstractions.UI
 
             if (_input != null)
             {
+                _input.OnPointerClicked -= InvokeClick;
                 _input.OnStateChanged -= RefreshState;
                 _input.OnPointerEntered -= HandlePointerEntered;
             }

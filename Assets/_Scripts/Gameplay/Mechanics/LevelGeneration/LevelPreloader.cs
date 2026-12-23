@@ -18,11 +18,6 @@ namespace Gameplay.Mechanics.LevelGeneration
                 Preload();
         }
 
-        private void Start()
-        {
-
-        }
-
         public void Preload()
         {
             PreloadAsync(destroyCancellationToken).Forget();
