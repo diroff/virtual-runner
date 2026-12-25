@@ -17,11 +17,11 @@ MonoBehaviour:
   _descriptionFormat: Absorb {0} damage with a shield
   _icon: {fileID: 21300000, guid: b72cef693a9c5490b89da90e2b65005e, type: 3}
   _easy:
-    _target: 2
-    _rewardPoints: 10
-  _medium:
-    _target: 6
-    _rewardPoints: 25
-  _hard:
-    _target: 15
+    _target: 1
     _rewardPoints: 50
+  _medium:
+    _target: 3
+    _rewardPoints: 125
+  _hard:
+    _target: 5
+    _rewardPoints: 250

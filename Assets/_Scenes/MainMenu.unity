@@ -2563,6 +2563,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Mechanics.UI.UILoadSceneButton
   _button: {fileID: 217645488}
+  _pointerClickOnly: 0
   _onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -4963,6 +4964,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Common.Components.UI.Settings.UIDecreaseSettingButton
   _button: {fileID: 496690773}
+  _pointerClickOnly: 0
   _onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -7733,6 +7735,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Common.Components.UI.UIPanelOpenButton
   _button: {fileID: 743490709}
+  _pointerClickOnly: 0
   _onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -8642,6 +8645,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Common.Components.UI.Settings.UIIncreaseSettingButton
   _button: {fileID: 811733408}
+  _pointerClickOnly: 0
   _onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -9265,6 +9269,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Mechanics.UI.UILoadSceneButton
   _button: {fileID: 846570864}
+  _pointerClickOnly: 0
   _onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -12511,6 +12516,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Common.Components.UI.Settings.UIDecreaseSettingButton
   _button: {fileID: 1230625747}
+  _pointerClickOnly: 0
   _onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -13506,6 +13512,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Common.Components.UI.Settings.UIIncreaseSettingButton
   _button: {fileID: 1287436709}
+  _pointerClickOnly: 0
   _onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -14179,6 +14186,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Common.Components.UI.UIPanelOpenButton
   _button: {fileID: 1365262663}
+  _pointerClickOnly: 0
   _onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -15260,6 +15268,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Common.Components.UI.UIPanelBackButton
   _button: {fileID: 1496085217}
+  _pointerClickOnly: 0
   _onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -16588,6 +16597,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Mechanics.UI.UICloseAppButton
   _button: {fileID: 1621129786}
+  _pointerClickOnly: 0
   _onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -17901,6 +17911,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1334124127203699979, guid: ce3d806bef600f24bac850d2636a7e02, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: b72cef693a9c5490b89da90e2b65005e, type: 3}
     - target: {fileID: 5132211504999441384, guid: ce3d806bef600f24bac850d2636a7e02, type: 3}
       propertyPath: _data
       value: 
@@ -35069,6 +35083,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1334124127203699979, guid: ce3d806bef600f24bac850d2636a7e02, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 454149866ec23f8409e2339e80ff3bf6, type: 3}
     - target: {fileID: 5132211504999441384, guid: ce3d806bef600f24bac850d2636a7e02, type: 3}
       propertyPath: _data
       value: 

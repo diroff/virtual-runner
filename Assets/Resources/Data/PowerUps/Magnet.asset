@@ -15,18 +15,21 @@ MonoBehaviour:
   _id: Magnet
   _slot: 1
   _levels:
-  - Duration: 6
+  - Duration: 4
     Charges: 0
-    UpgradeCost: 100
-  - Duration: 12
+    UpgradeCost: 0
+  - Duration: 8
     Charges: 0
     UpgradeCost: 300
+  - Duration: 12
+    Charges: 0
+    UpgradeCost: 750
   - Duration: 16
     Charges: 0
-    UpgradeCost: 700
+    UpgradeCost: 1500
   - Duration: 20
     Charges: 0
-    UpgradeCost: 1500
+    UpgradeCost: 3000
   - Duration: 25
     Charges: 0
-    UpgradeCost: 3000
+    UpgradeCost: 5000

@@ -17,11 +17,11 @@ MonoBehaviour:
   _descriptionFormat: Collect {0} power-ups
   _icon: {fileID: 21300000, guid: ae032443c5c224a3599fb8927bccb7ab, type: 3}
   _easy:
-    _target: 3
-    _rewardPoints: 10
-  _medium:
-    _target: 8
-    _rewardPoints: 25
-  _hard:
-    _target: 20
+    _target: 2
     _rewardPoints: 50
+  _medium:
+    _target: 4
+    _rewardPoints: 100
+  _hard:
+    _target: 9
+    _rewardPoints: 200

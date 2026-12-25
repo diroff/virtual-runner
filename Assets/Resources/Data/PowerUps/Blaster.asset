@@ -17,16 +17,19 @@ MonoBehaviour:
   _levels:
   - Duration: 0
     Charges: 4
-    UpgradeCost: 100
+    UpgradeCost: 0
   - Duration: 0
     Charges: 8
     UpgradeCost: 300
   - Duration: 0
     Charges: 12
-    UpgradeCost: 700
+    UpgradeCost: 750
   - Duration: 0
-    Charges: 15
+    Charges: 16
     UpgradeCost: 1500
   - Duration: 5
-    Charges: 25
+    Charges: 20
     UpgradeCost: 3000
+  - Duration: 5
+    Charges: 25
+    UpgradeCost: 5000

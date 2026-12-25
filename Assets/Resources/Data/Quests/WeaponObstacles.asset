@@ -17,11 +17,11 @@ MonoBehaviour:
   _descriptionFormat: Destroy {0} obstacles with a weapon
   _icon: {fileID: 21300000, guid: 454149866ec23f8409e2339e80ff3bf6, type: 3}
   _easy:
-    _target: 3
-    _rewardPoints: 10
+    _target: 4
+    _rewardPoints: 60
   _medium:
-    _target: 10
-    _rewardPoints: 25
+    _target: 9
+    _rewardPoints: 125
   _hard:
-    _target: 25
-    _rewardPoints: 50
+    _target: 22
+    _rewardPoints: 250

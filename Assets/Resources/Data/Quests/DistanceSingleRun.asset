@@ -17,11 +17,11 @@ MonoBehaviour:
   _descriptionFormat: Run {0} m in one run
   _icon: {fileID: 21300000, guid: dc42f488cfc0b5b4782cc049ebdead82, type: 3}
   _easy:
-    _target: 150
-    _rewardPoints: 10
-  _medium:
-    _target: 400
-    _rewardPoints: 25
-  _hard:
-    _target: 800
+    _target: 135
     _rewardPoints: 50
+  _medium:
+    _target: 275
+    _rewardPoints: 75
+  _hard:
+    _target: 600
+    _rewardPoints: 250
